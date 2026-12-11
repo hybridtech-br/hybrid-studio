@@ -28,6 +28,14 @@ Status as of **2026-12-11**. Milestones are plans, **not promises of completed i
 - Never change HA entities or devices as a side effect of display translation.
 - Do not modify the technical slug `hybrid_ha_painel` merely because the product was renamed HYBRID Studio.
 
+## v0.0.30 DEV5 — strict APL asset serving and VM validation gate (not deployed)
+
+- Private candidate `HYBRID_Studio_v0.0.30_DEV5.zip` stored in owner's `HYBRID Studio` Google Drive folder; its SHA-256 is `94374a6bf106d7d87b8d70a8ded10c3db1bff295cbaac7c08d5212431880052a`, confirmed against Drive metadata. Not a publicly released installer.
+- The HTTP image route now uses the exact same allowlist as the APL URL builder and deployment audit. Unknown image selectors produce a **404** rather than returning the default logo as a misleading 200 response.
+- **129 of 131 discovered offline unit tests passed.** The same two Flask-dependent navigation tests did not pass in this sandbox; the full `services.selftest` suite and Docker build remain unexecuted because Flask and Docker are unavailable here. Python syntax compilation, focused offline suites and ZIP integrity passed. The separate offline deployment audit examined 9 APL documents and 3 referenced assets and passed.
+- **Next gate:** independent Home Assistant OS VM with a new, unrelated test configuration; never restore the real household backup, upload secrets to the repository or redirect the production Alexa Skill. Execute Docker build/dependency tests and negative HTTP checks (valid/invalid image selectors), then separately validate test Skill APL on physical hardware if possible.
+- Do **not** update the validated v0.0.29 production installation with this DEV5 candidate.
+
 ## v0.0.30 DEV4 — isolated package portability audit (not deployed)
 
 - Private package `HYBRID_Studio_v0.0.30_DEV4.zip` stored in the owner's Google Drive `HYBRID Studio` folder (not a public code release). Google Drive SHA-256 verification matched the local ZIP: `835b5917f80501c9001f5abbf1b9b62088d99a573360436ebeaa6df37bc2ddba`.
