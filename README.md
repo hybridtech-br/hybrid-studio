@@ -13,14 +13,8 @@ HYBRID Studio is a single-product home dashboard experience integrated with Home
 
 **Current validated baseline:** the owner validated the Studio visual design, the Fire TV dashboard, the bespoke HS sidebar icon, the Alexa invocation **“Alexa, abrir painel casa”**, and reported that v0.0.26 continued working after installation and a build-test correction. **v0.0.27 is not yet released.**
 
-**Design principle:** *Studio configures. Dashboard presents. Alexa interacts.*
+**Product workflow:** *Studio configures. Dashboard presents. Alexa interacts.*
 
-## Principles / Premissas
-
-1. **Truth / Verdade:** distinguish implemented, tested, proposed and unknown.
-2. **Zero additional development cost / Custo zero:** prioritize free/local components; third-party hosting and distribution costs are not guaranteed to stay zero.
-3. **No skipped essential steps / Não pular etapas:** preserve required security, build and compatibility verification; avoid redundant manual tests.
-4. **Project isolation / Separação de projetos:** do not mix files, secrets or configurations from unrelated projects.
 
 **One complete edition.** No Community/Plus/Professional tiers. Customer white-label branding, centralized multi-installation management and specialized technical support are deferred goals.
 
