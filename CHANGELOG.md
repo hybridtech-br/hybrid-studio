@@ -2,12 +2,21 @@
 
 This log distinguishes user-validated pilot milestones from internal code status; it is **not** a claim that historical binary releases are distributed by this repository.
 
-## [Unreleased] — planned 0.0.27
+## [Unreleased] — Alexa internationalization and distribution
 
-- Full Studio and dashboard internationalization.
-- Language configured in Studio **per screen**, not on the user-facing dashboard.
-- en-US fallback; current pt-BR users retained; localization of statuses/formatting.
-- No changes deployed, tested or released yet.
+- Prepare additional Amazon Alexa interaction models and verify each locale's invocation name and utterances.
+- No non-pt-BR Alexa interaction model has been activated or certified.
+- Independent installation, reproducible release artifacts and multi-home onboarding remain pending.
+
+## [0.0.27] — 2026-12-11 — private pilot validated
+
+- Added **Studio-only language selection per display**, with en-US and pt-BR choices and English fallback.
+- Localized Studio controls, favorite-card categories, common device states and APL presentation strings; kept HA-authored entity and room names unchanged.
+- Kept screen-specific language in SQLite profile data and synchronized preview with final Fire TV display.
+- Initial v0.0.27 had an independent Studio-language selection that did not update the selected TV screen as intended; corrected to one per-screen selection.
+- Next, the Studio save endpoint returned HTTP 400 because translated theme option labels changed internal values. Corrected by keeping stored values stable while translating only their labels.
+- Owner confirmed successful save (screenshot: **revision 40**) and English-language Fire TV 4K after the final patch. **Echo Show regression and full public compatibility are not established by that confirmation.**
+- **Distribution:** pilot patch chain was applied locally; no consolidated audited public installer/source snapshot is published in this repository. See [validation report](docs/releases/v0.0.27.md).
 
 ## [0.0.26] — 2026-12-11 — pilot validated
 
