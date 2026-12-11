@@ -8,6 +8,13 @@ This log distinguishes user-validated pilot milestones from internal code status
 - No non-pt-BR Alexa interaction model has been activated or certified.
 - Independent installation, reproducible release artifacts and multi-home onboarding remain pending.
 
+## [0.0.29] — 2026-12-11 — private pilot: Studio localization validated
+
+- Corrected category rendering based on the technical entity domain instead of already-translated caption text.
+- Owner supplied four screenshots confirming categories and states in Studio: Portuguese (`Iluminação`, `Interruptor`, `Desligado`), English (`Lighting`, `Switch`, `Off`), Spanish (`Iluminación`, `Interruptor`, `Apagado`) and French (`Éclairage`, `Interrupteur`, `Éteint`).
+- The screenshots show a pending-save language-change notice. They do **not**, by themselves, validate persistence on the Fire TV / Echo Show for this precise build.
+- This remains a private pilot; international Alexa voice models and public installable distribution are not yet enabled. See [v0.0.29 validation](docs/releases/v0.0.29.md).
+
 ## [0.0.28] — 2026-12-11 — private pilot validated
 
 - Added Spanish (Spain, `es-ES`) and French (France, `fr-FR`) to the existing English (US) and Portuguese (Brazil) visual language selection in Studio.
