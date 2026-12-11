@@ -29,6 +29,10 @@ Alterar o idioma visual no Studio **não reconfigura a Alexa**. Para funcionar e
 - A duração da sessão/tela depende do runtime e políticas Alexa; o painel não é um aplicativo de TV autônomo.
 - Publicação pública da Skill ainda é trabalho futuro.
 
+## Privacidade e certificação
+
+As [minutas bilíngues de privacidade](../privacy/README.md) documentam operações observadas e pendências. **Não utilizar as minutas como políticas definitivas da Skill** nem solicitar certificação até confirmar responsável, contato, exclusão/retenção e ambiente de testes independente.
+
 ## Preparação de outros idiomas
 
 O idioma selecionado no Studio v0.0.27 controla **apenas a interface visual**. Modelos de interação internacionais precisam ser configurados, compilados e testados separadamente no Alexa Developer Console. Os rascunhos, matriz de idiomas e checklist estão em [alexa/](../../alexa/README.md). Esta documentação não ativa novas localidades na Skill.
