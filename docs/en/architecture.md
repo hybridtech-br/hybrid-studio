@@ -1,4 +1,4 @@
-# Architecture (v0.0.26 pilot)
+# Architecture (v0.0.27 pilot)
 
 ```text
 Echo Show / Fire TV -- Alexa custom Skill --> HTTPS /alexa
@@ -41,6 +41,6 @@ Echo Show / Fire TV -- Alexa custom Skill --> HTTPS /alexa
 
 ## Persistent data
 
-`/data/hybrid_studio.sqlite3` holds `screens(id, name, profile, revision)` and `history(id, revision, profile)`. The profile JSON currently includes `items`, `cols`, `rows`, `theme`, `temperature`, `background`, `opacity`. A per-screen `locale` is **planned for 0.0.27**, not present in the reviewed save schema.
+`/data/hybrid_studio.sqlite3` holds `screens(id, name, profile, revision)` and `history(id, revision, profile)`. The profile JSON includes `items`, `cols`, `rows`, `theme`, `temperature`, `background`, `opacity` and the **per-screen `locale`** introduced in v0.0.27. Values for themes and backgrounds remain stable internal enums even when editor labels are translated. The owner validated persistence after a save-fix patch.
 
 See [security](../../SECURITY.md).
