@@ -28,6 +28,15 @@ Status as of **2026-12-11**. Milestones are plans, **not promises of completed i
 - Never change HA entities or devices as a side effect of display translation.
 - Do not modify the technical slug `hybrid_ha_painel` merely because the product was renamed HYBRID Studio.
 
+## v0.0.30 DEV2 — APL asset origin isolation
+
+- Private development ZIP: `HYBRID_Studio_v0.0.30_DEV2.zip`, archived in the owner's **private** Google Drive folder `HYBRID Studio` (not published in this repository).
+- Package SHA-256: `33c0ed33cb1fafc5225b610b2bfca6d6e717d38afe9f00f3173317c25549a004` (the stored Google Drive checksum matched the local build).
+- Implemented configurable HTTPS APL asset origin and template substitution, eliminating embedded pilot URLs from APL documents and navigation rendering. Historic hostname remains only as a compatibility fallback if an existing installation omits the new setting.
+- 101 focused offline tests passed; Python syntax checks passed and the ZIP container passed verification.
+- **Still blocked:** Docker/security suite and navigation tests in an environment with required dependencies; check Home Assistant option merging on upgrade before in-place installation; verify physical Alexa devices; account-linking and independent multi-home deployment are not implemented.
+- **Do not install DEV2 over the validated 0.0.29 pilot.**
+
 ## v0.0.30 development candidate (not deployed)
 
 A private development package was locally reconstructed from the archived 0.0.26 source and the 0.0.27–0.0.29 patch chain with SHA-256 validation. Eight offline configuration-readiness tests were added and passed. A complete Docker integration test has not run; Flask is missing in the development runtime, preventing the security suite from starting and causing two navigation tests to fail. **Pilot-specific hardcoded APL asset URLs remain a portability blocker.** This is not a production release or an instruction to replace the running 0.0.29 installation.
