@@ -21,7 +21,11 @@ The first internationalization build failed **four assertions** in `services/sel
 
 This was a real integration failure. When adding further languages, update assertions **and** add tests for both en-US and pt-BR instead of merely changing expected strings.
 
-## Proposed v0.0.27 coverage
+## v0.0.27 pilot evidence and remaining public-release tests
+
+The owner confirmed the Studio translation, a successful profile save at **revision 40**, and the chosen language on **Fire TV Stick 4K** after the final fix. The first 0.0.27 attempts had preview/profile mismatch and then a **HTTP 400 on `POST /studio/save`**; these were corrected in the installed private pilot. See the [validation record](../releases/v0.0.27.md).
+
+The following are **remaining test requirements** before public or multi-home release, not claims that the latest installed build has passed all of them:
 
 - Schema migration does not delete profiles, reorder favorites or lose revision history.
 - Save rejects malformed or unsupported locale values.
