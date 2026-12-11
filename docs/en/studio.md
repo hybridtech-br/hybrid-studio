@@ -8,7 +8,7 @@ From the Home Assistant sidebar, select **HYBRID Studio** (HS icon). The existin
 
 Each Alexa display is registered when it opens the Skill. Studio lists the detected screens. Select one, then set:
 
-| Setting | Current (v0.0.26) |
+| Setting | Current (v0.0.27 pilot) |
 |---|---|
 | Screen name | Editable; max 80 characters |
 | Grid columns | 3 or 4 |
@@ -20,6 +20,7 @@ Each Alexa display is registered when it opens the Skill. Studio lists the detec
 | Temperature entity | Optional; choose from temperature sensors in the discovered catalog |
 | Preview | Live representation of screen configuration and entity states |
 | Save | Validated, revision-controlled update in SQLite |
+| Screen language | English (US) or Portuguese (Brazil); selected and saved in Studio for each display |
 
 Device names and room names come from Home Assistant and are not renamed by Studio.
 
@@ -29,10 +30,12 @@ Device names and room names come from Home Assistant and are not renamed by Stud
 - Concurrent saves with a stale revision are rejected; reload and reconcile changes rather than overwriting them.
 - The panel displays user-selected light/switch favorites and sensor state, but it is not an HA entity-configuration editor.
 - Do not delete `/data/hybrid_studio.sqlite3` to fix a visual issue; it contains screen configurations/history.
-- Existing profiles do not have a `locale` field in v0.0.26.
+- Profiles created before v0.0.27 may lack `locale`; legacy values are handled without deleting their saved configuration.
 
-## Planned for v0.0.27
+## Language in v0.0.27
 
-A **Studio-only** language dropdown, saved **per display**. Preview and final screen shall follow that language. No language picker will appear in the user-facing TV/Echo dashboard. The Studio UI will also be localized, while custom Home Assistant entity names remain as entered.
+The single **Screen language** dropdown is in Studio, saved **per display**. Choose a screen first, select **English (US)** or **Português (Brasil)**, check the preview, then click **Save**. The final Alexa dashboard should use that profile's locale on the next launch or supported refresh. The owner confirmed English on Fire TV 4K after the final saving fix. There is **no end-user language picker** on TV/Echo Show, and HA device names are not translated.
+
+**Past issue resolved:** a previous patch returned **Save failed: 400** because translated option labels changed persisted theme enum values. The final patch keeps stored options stable and translates display labels only. Owner confirmed **Configuration saved. Revision 40**. See [v0.0.27 report](../releases/v0.0.27.md).
 
 See [internationalization](i18n.md).
