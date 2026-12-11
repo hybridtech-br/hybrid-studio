@@ -1,8 +1,8 @@
 # Alexa internationalization / Internacionalização Alexa
 
-**Status: planning and draft interaction models only.** The existing validated Portuguese invocation is `painel casa` (“Alexa, abrir painel casa”). The Studio **v0.0.27** locale selector already controls the dashboard **visually**, but does **not** change a device's spoken Alexa language.
+**Status: planning and draft interaction models only.** The existing validated Portuguese invocation is `painel casa` (“Alexa, abrir painel casa”). The Studio **v0.0.28** locale selector already controls **en-US, pt-BR, es-ES and fr-FR visual dashboard languages**, but does **not** change a device's spoken Alexa language.
 
-**Estado: planejamento e modelos de voz em rascunho.** O comando pt-BR validado é “Alexa, abrir painel casa”. O Studio v0.0.27 altera o idioma **visual** da tela, não o reconhecimento de voz da Alexa.
+**Estado: planejamento e modelos de voz em rascunho.** O comando pt-BR validado é “Alexa, abrir painel casa”. O Studio v0.0.28 permite quatro idiomas **visuais** na tela, não o reconhecimento de voz da Alexa.
 
 ## Draft model files / Arquivos em preparação
 
