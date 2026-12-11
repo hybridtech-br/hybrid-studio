@@ -31,7 +31,7 @@ Review basis: `hybrid_painel_v026_source.tar.gz` (actual source snapshot used in
 ## Required owner/legal review / Pendências de validação
 
 - [ ] Confirm the **formal entity/individual legally responsible** for the pilot and future public product (company trade name is not enough).
-- [ ] Confirm whether **contato@hybridtech.com.br** is an actively monitored channel for personal-data requests; otherwise approve a different public address.
+- [x] The project owner authorized **contato@hybridtech.com.br** as the official contact for privacy and data-subject requests (2026-12-11). Actual response procedures, security and retention/deletion workflow still need implementation and verification.
 - [ ] Identify the applicable **controller/processor relationships**, particularly for third-party homes and separate HA installations.
 - [ ] Define a **working deletion and export procedure** for screen profiles, history, backups, relevant local logs and Alexa account data. Verify before promising it.
 - [ ] Record retention periods for SQLite profiles/history and any system/network/access logs, including backups.
@@ -44,7 +44,7 @@ Review basis: `hybrid_painel_v026_source.tar.gz` (actual source snapshot used in
 
 ## Privacy contacts and legal resources
 
-- Public HYBRID corporate contact: [contato@hybridtech.com.br](mailto:contato@hybridtech.com.br), observed on [hybridtech.com.br](https://www.hybridtech.com.br/). **Not yet confirmed as operational privacy-contact address.**
+- Official privacy contact, approved by the owner: [contato@hybridtech.com.br](mailto:contato@hybridtech.com.br). The mailbox's incident-handling workflow and operational response procedure have not yet been verified.
 - [ANPD: rights of data subjects](https://www.gov.br/anpd/pt-br/assuntos/titular-de-dados-1/direito-dos-titulares)
 - [ANPD: frequently asked questions, legal basis and rights](https://www.gov.br/anpd/pt-br/acesso-a-informacao/perguntas-frequentes)
 - [Amazon: Define Skill Store Details for Publication](https://developer.amazon.com/en-US/docs/alexa/custom-skills/submit-an-alexa-skill-for-certification.html)
