@@ -32,6 +32,13 @@
 - Sensores de leitura e controles de luz/interruptor têm regras distintas.
 - Selecionar favorito no Studio não altera autorização nem cadastra entidade no HA.
 
+## Idioma não muda na televisão
+
+- Confira se selecionou a tela correta e clicou em **Salvar** depois de alterar **Idioma da tela**.
+- Pré-visualização traduzida não confirma gravação. Procure **Configuration saved. Revision ...**.
+- O erro `Save failed: 400` ocorreu em uma atualização inicial da 0.0.27 quando textos traduzidos alteraram valores internos de tema/fundo. Utilize a **correção final validada**, preservando o banco SQLite. Não altere manualmente os valores internos.
+- Reabra ou atualize a Skill no equipamento correspondente; cada tela pode ter idioma próprio.
+
 ## Alteração salva não aparece na televisão
 
 - Confirme salvamento/revisão e qual tela foi selecionada.
