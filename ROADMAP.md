@@ -28,6 +28,14 @@ Status as of **2026-12-11**. Milestones are plans, **not promises of completed i
 - Never change HA entities or devices as a side effect of display translation.
 - Do not modify the technical slug `hybrid_ha_painel` merely because the product was renamed HYBRID Studio.
 
+## v0.0.30 DEV4 — isolated package portability audit (not deployed)
+
+- Private package `HYBRID_Studio_v0.0.30_DEV4.zip` stored in the owner's Google Drive `HYBRID Studio` folder (not a public code release). Google Drive SHA-256 verification matched the local ZIP: `835b5917f80501c9001f5abbf1b9b62088d99a573360436ebeaa6df37bc2ddba`.
+- Added read-only `services.deployment_audit` to verify the optional APL manifest setting, preserved technical slug, JSON syntax/placeholder references and locally available image assets, without contacting Home Assistant or exposing household configuration.
+- Three new regression tests verify success and intentional failure when a referenced image is absent or the optional setting is improperly defaulted. Nine APL JSON documents and three referenced image resources were inspected.
+- **Local unit-test outcome: 126 passed of 128 discovered; one error and one failure in navigation tests** associated with missing Flask (the full security suite `services.selftest` could not initialize). Flask could not be downloaded in the isolated runtime because package-index network access was unavailable. Python compilation and ZIP integrity checks passed.
+- The full Docker test layer remains configured to run the new tests once dependencies are available. **Neither Docker build nor real HA/Alexa device tests were completed.** Do not replace the validated private 0.0.29 installation with DEV4.
+
 ## v0.0.30 DEV3 — Supervisor options upgrade compatibility (not deployed)
 
 - Private development ZIP `HYBRID_Studio_v0.0.30_DEV3.zip` stored in owner's private **HYBRID Studio** Google Drive folder, SHA-256 `c3ad4b3a59cd16549f91360eca08a151d6cc0c213e849fbad57f56567e62f220` (checked against Drive metadata).
