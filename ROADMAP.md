@@ -9,7 +9,8 @@ Status as of **2026-12-11**. Milestones are plans, **not promises of completed i
 | Alexa interaction | Invocation `painel casa` (pt-BR) | Compiled and device-tested by owner |
 | 0.0.26 | Initial context-scoped localization, en-US fallback and pt-BR catalog | Installed; owner validated; four regression expectations corrected during build |
 | **0.0.27** | **Studio-only per-screen en-US/pt-BR localization; translated preview and display; persisted language; localized states** | **Private pilot validated on Studio + Fire TV 4K after fixes. Other locales and comprehensive regional formatting remain pending.** |
-| 0.0.28 | International Alexa interaction models and invocation validation per locale | Planned |
+| **0.0.28** | Visual language expansion: Spanish (es-ES), French (fr-FR), existing en-US/pt-BR; Alexa interaction model drafts | **Pilot validated on Studio, Fire TV 4K and Echo Show 8 for all four display languages. Alexa voice locales not activated; translation polish pending.** |
+| Next | Complete remaining category-label translation and validate international Alexa interaction models/voice invocations separately | Planned |
 | Later | Safe installation on independent HA environments, onboarding, secrets, compatibility, updates and public deployment review | Planned |
 | Later | International volunteer testing, accessibility, documentation in additional languages | Planned |
 | Later (deferred) | Customer visual identity, centralized multi-installation management, specialized technical support | Deferred |
@@ -24,6 +25,10 @@ Status as of **2026-12-11**. Milestones are plans, **not promises of completed i
 - Locale controls UI text, not Alexa voice recognition: a configured Alexa locale/interaction model is a separate requirement.
 - Never change HA entities or devices as a side effect of display translation.
 - Do not modify the technical slug `hybrid_ha_painel` merely because the product was renamed HYBRID Studio.
+
+## v0.0.28 status
+
+The owner confirmed all four **visual** languages function on HYBRID Studio, Fire TV Stick 4K and Echo Show 8. Screenshots showed Spanish and French previews still displaying English category terms such as `Lighting` and `Switch`; these are tracked as translation-coverage defects rather than failures of screen-language selection. See [validation report](docs/releases/v0.0.28.md). The Amazon Alexa models outside pt-BR are **not activated or certified**.
 
 ## v0.0.27 pilot validation and remaining release gates
 
