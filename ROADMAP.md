@@ -28,6 +28,14 @@ Status as of **2026-12-11**. Milestones are plans, **not promises of completed i
 - Never change HA entities or devices as a side effect of display translation.
 - Do not modify the technical slug `hybrid_ha_painel` merely because the product was renamed HYBRID Studio.
 
+## v0.0.30 DEV3 — Supervisor options upgrade compatibility (not deployed)
+
+- Private development ZIP `HYBRID_Studio_v0.0.30_DEV3.zip` stored in owner's private **HYBRID Studio** Google Drive folder, SHA-256 `c3ad4b3a59cd16549f91360eca08a151d6cc0c213e849fbad57f56567e62f220` (checked against Drive metadata).
+- Corrected an upgrade/startup blocker: the new APL asset origin is a genuinely optional HA app option (`str?`, absent from manifest default options). Missing or inherited empty values keep the historical origin **for existing pilot compatibility only**; configured invalid nonempty HTTPS origins remain rejected.
+- The read-only readiness report flags missing/empty asset origin for **new independent installations** so users do not mistake legacy fallback for an isolated configuration.
+- **103 focused tests passed**, including migration compatibility and URL validation; Python syntax and ZIP contents were checked. The full Flask-dependent security suite and two navigation tests remain unavailable/failing in this environment and must pass before deployment.
+- No HA/RPi5 files, app options, database or live Skill were changed. **DEV3 must not be installed over validated v0.0.29.**
+
 ## v0.0.30 DEV2 — APL asset origin isolation
 
 - Private development ZIP: `HYBRID_Studio_v0.0.30_DEV2.zip`, archived in the owner's **private** Google Drive folder `HYBRID Studio` (not published in this repository).
