@@ -8,6 +8,16 @@ This log distinguishes user-validated pilot milestones from internal code status
 - No non-pt-BR Alexa interaction model has been activated or certified.
 - Independent installation, reproducible release artifacts and multi-home onboarding remain pending.
 
+## [0.0.28] — 2026-12-11 — private pilot validated
+
+- Added Spanish (Spain, `es-ES`) and French (France, `fr-FR`) to the existing English (US) and Portuguese (Brazil) visual language selection in Studio.
+- Maintained selection per screen in Studio and applied translated presentation through the existing APL display mechanism.
+- Preserved the localized save flow and SQLite revision history (screenshots show Spanish revision 45 and French revision 46 saves).
+- Owner confirmed all four display languages work in HYBRID Studio, Fire TV Stick 4K and Echo Show 8. This is **private hardware validation** and does not mean Amazon multi-locale voice models were activated.
+- **Known visual translation gaps:** some card categories remain in English (`Lighting`, `Switch`) in Spanish/French screenshots. Pending translation polish.
+- Prepared unactivated draft interaction models for en-US/es-ES/fr-FR; the production Brazilian invocation remains `painel casa`.
+- The repository is still documentation-only; no consolidated public installer or exact final deployed source snapshot is published. See [v0.0.28 validation](docs/releases/v0.0.28.md).
+
 ## [0.0.27] — 2026-12-11 — private pilot validated
 
 - Added **Studio-only language selection per display**, with en-US and pt-BR choices and English fallback.
