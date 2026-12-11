@@ -10,8 +10,10 @@ Status as of **2026-12-11**. Milestones are plans, **not promises of completed i
 | 0.0.26 | Initial context-scoped localization, en-US fallback and pt-BR catalog | Installed; owner validated; four regression expectations corrected during build |
 | **0.0.27** | **Studio-only per-screen en-US/pt-BR localization; translated preview and display; persisted language; localized states** | **Private pilot validated on Studio + Fire TV 4K after fixes. Other locales and comprehensive regional formatting remain pending.** |
 | **0.0.28** | Visual language expansion: Spanish (es-ES), French (fr-FR), existing en-US/pt-BR; Alexa interaction model drafts | **Pilot validated on Studio, Fire TV 4K and Echo Show 8 for all four display languages. Alexa voice locales not activated; translation polish pending.** |
-| Next | Complete remaining category-label translation and validate international Alexa interaction models/voice invocations separately | Planned |
-| Later | Safe installation on independent HA environments, onboarding, secrets, compatibility, updates and public deployment review | Planned |
+| **0.0.29** | Correct the remaining categories in es-ES/fr-FR | **Owner validated on Studio, Fire TV 4K and Echo Show 8** |
+| **0.0.30 development candidate** | Reconstruct 0.0.29 source with SHA-256 checks; add offline installation-readiness diagnostics and regression tests | **Local development only; no owner/device validation or public release** |
+| Next | Replace pilot-specific hardcoded APL asset URLs, prove independent deployment and run full Docker/device regression | In progress; release-blocking |
+| Later | Independent HA onboarding, secrets, compatibility, updates and public deployment review | Planned |
 | Later | International volunteer testing, accessibility, documentation in additional languages | Planned |
 | Later (deferred) | Customer visual identity, centralized multi-installation management, specialized technical support | Deferred |
 
@@ -25,6 +27,10 @@ Status as of **2026-12-11**. Milestones are plans, **not promises of completed i
 - Locale controls UI text, not Alexa voice recognition: a configured Alexa locale/interaction model is a separate requirement.
 - Never change HA entities or devices as a side effect of display translation.
 - Do not modify the technical slug `hybrid_ha_painel` merely because the product was renamed HYBRID Studio.
+
+## v0.0.30 development candidate (not deployed)
+
+A private development package was locally reconstructed from the archived 0.0.26 source and the 0.0.27–0.0.29 patch chain with SHA-256 validation. Eight offline configuration-readiness tests were added and passed. A complete Docker integration test has not run; Flask is missing in the development runtime, preventing the security suite from starting and causing two navigation tests to fail. **Pilot-specific hardcoded APL asset URLs remain a portability blocker.** This is not a production release or an instruction to replace the running 0.0.29 installation.
 
 ## v0.0.28 status
 
