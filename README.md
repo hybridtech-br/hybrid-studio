@@ -3,15 +3,15 @@
 **A Home Assistant visual dashboard and editor for Amazon Alexa devices.**  
 **Painel visual e editor para Home Assistant e dispositivos Amazon Alexa.**
 
-> **Project status / Estado:** private installation validated through **v0.0.26**; internationalization and general-purpose distribution are **in development**. This repository currently hosts **documentation**, not a public installable release. Do not mistake this project for an officially certified or publicly available Alexa Skill.
+> **Project status / Estado:** private installation validated through **v0.0.27** for **English (US) and Portuguese (Brazil)** display localization; expansion to additional Alexa locales and general-purpose distribution remain **in development**. This repository currently hosts **documentation**, not a public installable release. Do not mistake this project for an officially certified or publicly available Alexa Skill.
 
-[English documentation](docs/en/README.md) · [Documentação em português](docs/pt-BR/README.md) · [Development roadmap](ROADMAP.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
+[English documentation](docs/en/README.md) · [Documentação em português](docs/pt-BR/README.md) · [Development roadmap](ROADMAP.md) · [Alexa localization preparation](alexa/README.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 ## What is HYBRID Studio?
 
 HYBRID Studio is a single-product home dashboard experience integrated with Home Assistant, the Alexa Skill and an administrative Studio. The Studio allows the owner to configure the appearance and favorites for each display; the end-user screen remains simple and uncluttered.
 
-**Current validated baseline:** the owner validated the Studio visual design, the Fire TV dashboard, the bespoke HS sidebar icon, the Alexa invocation **“Alexa, abrir painel casa”**, and reported that v0.0.26 continued working after installation and a build-test correction. **v0.0.27 is not yet released.**
+**Current validated baseline:** the owner validated the Studio visual design, the Fire TV dashboard, the bespoke HS sidebar icon, the Alexa invocation **“Alexa, abrir painel casa”**, and confirmed the **v0.0.27** localization, a successful saved screen profile, and English-language output on Fire TV 4K after corrective patches. **This is a private pilot validation, not a public release.**
 
 **Product workflow:** *Studio configures. Dashboard presents. Alexa interacts.*
 
@@ -45,7 +45,7 @@ The current implementation is a Python Home Assistant app (historical technical 
 | Testing | [EN](docs/en/testing.md) | [PT-BR](docs/pt-BR/testing.md) |
 | Troubleshooting | [EN](docs/en/troubleshooting.md) | [PT-BR](docs/pt-BR/troubleshooting.md) |
 
-See also [roadmap](ROADMAP.md), [version history](CHANGELOG.md), [security policy](SECURITY.md), [contributing](CONTRIBUTING.md) and [decisions](docs/decisions.md).
+See also [roadmap](ROADMAP.md), [version history](CHANGELOG.md), [v0.0.27 pilot validation](docs/releases/v0.0.27.md), [Alexa locale preparation](alexa/README.md), [security policy](SECURITY.md), [contributing](CONTRIBUTING.md) and [decisions](docs/decisions.md).
 
 ## Important cautions
 
