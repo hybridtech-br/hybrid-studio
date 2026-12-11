@@ -1,4 +1,4 @@
-# Arquitetura (piloto v0.0.26)
+# Arquitetura (piloto v0.0.27)
 
 ```text
 Echo Show / Fire TV -- Skill Alexa --> HTTPS /alexa
@@ -33,7 +33,7 @@ Echo Show / Fire TV -- Skill Alexa --> HTTPS /alexa
 - `/data/hybrid_studio.sqlite3`: tabelas `screens` e `history`. O perfil contém itens/favoritos, colunas, fileiras, tema, temperatura, fundo e opacidade.
 - As alterações do Studio usam controle de revisão, preservando histórico.
 - O ID do dispositivo é resumido em hash SHA-256 antes de servir como chave da tela.
-- A seleção de idioma por tela ainda **não é gravada** na versão 0.0.26; é tarefa da 0.0.27.
+- O perfil da 0.0.27 inclui **`locale` por tela**, persistido no SQLite, com preservação dos perfis anteriores. Os valores internos de tema e fundo são mantidos, independentemente da tradução dos rótulos.
 - Há um controle de usuários permitidos da Skill no piloto. Isso **não equivale** a isolamento seguro de múltiplos clientes.
 - Descoberta HA via REST/WebSocket; comandos físicos apenas em entidades elegíveis `light` e `switch`.
 - O slug técnico `hybrid_ha_painel` continua em uso por compatibilidade e não deve ser renomeado sem migração.
