@@ -8,7 +8,7 @@
 
 O HYBRID Studio é um projeto apresentado pela **HYBRID Tecnologia & Sustentabilidade**, sob a marca HYBRID.
 
-**Contato geral público:** [contato@hybridtech.com.br](mailto:contato@hybridtech.com.br). O endereço consta do site público [hybridtech.com.br](https://www.hybridtech.com.br/). **A confirmação de que esse endereço também receberá solicitações de titulares e a identificação formal do controlador/encarregado ainda estão pendentes.**
+**Canal oficial de contato para privacidade e solicitações de titulares:** [contato@hybridtech.com.br](mailto:contato@hybridtech.com.br), autorizado pelo responsável pelo projeto em 11 de dezembro de 2026. A identificação jurídica formal do controlador e, quando aplicável, do encarregado ainda precisa ser confirmada.
 
 O papel de cada parte em futuras instalações independentes — operador do software, proprietário da residência, eventual provedor de hospedagem e desenvolvedor da Skill — deverá ser definido antes de qualquer lançamento público.
 
@@ -70,7 +70,7 @@ Nenhum mecanismo elimina todos os riscos. A instalação do Home Assistant, a re
 
 De acordo com a legislação aplicável, usuários podem ter direitos de confirmação, acesso, correção, informação sobre compartilhamento, oposição, portabilidade e eliminação, sujeitos aos requisitos e exceções legais.
 
-**Canal de contato proposto, ainda sujeito a confirmação operacional:** [contato@hybridtech.com.br](mailto:contato@hybridtech.com.br).
+**Canal oficial para solicitar informações, acesso ou exclusão de dados:** [contato@hybridtech.com.br](mailto:contato@hybridtech.com.br). O recebimento da solicitação não equivale a exclusão automática; os procedimentos de atendimento ainda precisam ser formalizados e testados.
 
 As solicitações de acesso ou exclusão precisarão de confirmação adequada da identidade e de um procedimento documentado. A desativação da Skill ou a desinstalação do aplicativo **não garantem, isoladamente, a exclusão dos bancos, backups ou registros**. A ferramenta ainda não oferece um fluxo público de autoatendimento para exclusão, e esse processo deverá ser definido antes da distribuição.
 
@@ -84,6 +84,6 @@ As alterações materiais deste documento deverão ser registradas no repositór
 
 ## 11. Pontos a confirmar antes da aprovação
 
-Esta minuta depende de validação de: **(a)** identificação jurídica e papel do controlador; **(b)** canal efetivo para direitos dos titulares; **(c)** tabela de retenção e descarte, incluindo backups e logs; **(d)** fluxo comprovado de exclusão; **(e)** fornecedores, fluxos e eventuais transferências internacionais; **(f)** base legal por finalidade; **(g)** diferenças entre o piloto e futuras instalações independentes.
+Esta minuta depende de validação de: **(a)** identificação jurídica e papel do controlador; **(c)** tabela de retenção e descarte, incluindo backups e logs; **(d)** fluxo comprovado de exclusão; **(e)** fornecedores, fluxos e eventuais transferências internacionais; **(f)** base legal por finalidade; **(g)** diferenças entre o piloto e futuras instalações independentes.
 
 **Enquanto esses itens estiverem pendentes, não classificar esta minuta como política final aprovada.**
