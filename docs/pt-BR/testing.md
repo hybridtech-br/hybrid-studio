@@ -19,7 +19,11 @@ Na primeira compilação, **quatro testes** (`34`, `35`, `37`, `46`) falharam po
 
 Na evolução multilíngue, além de adaptar expectativas será necessário testar explicitamente **inglês e português**, não só um dos dois.
 
-## Cobertura exigida na 0.0.27
+## Validação do piloto 0.0.27 e pendências para distribuição
+
+O usuário confirmou a tradução do Studio, o salvamento da configuração na **revisão 40** e o idioma selecionado no **Fire TV Stick 4K** após a correção final. As primeiras atualizações apresentaram divergência entre pré-visualização/perfil e depois **HTTP 400 em `POST /studio/save`**; ambas foram corrigidas no piloto. Veja o [registro da versão](../releases/v0.0.27.md).
+
+Os itens seguintes são **testes ainda exigidos para uma distribuição pública**; não significam que todos tenham sido executados na instalação final:
 
 - Migração SQLite sem perder perfis, favoritos nem histórico.
 - Salvar rejeita valores de idioma inválidos.
