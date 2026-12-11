@@ -3,7 +3,7 @@
 **A Home Assistant visual dashboard and editor for Amazon Alexa devices.**  
 **Painel visual e editor para Home Assistant e dispositivos Amazon Alexa.**
 
-> **Project status / Estado:** private installation validated through **v0.0.28** on Studio, Fire TV Stick 4K and Echo Show 8 across four visual languages (owner-confirmed); **v0.0.29 category-translation fixes are now verified in Studio screenshots for all four languages**, with device-level regression for v0.0.29 still pending. Other Alexa speech locales and public distribution remain in development. This repository currently hosts **documentation**, not a public installable release. Do not mistake this project for an officially certified or publicly available Alexa Skill.
+> **Project status / Estado:** private installation validated through **v0.0.29** on Studio, Fire TV Stick 4K and Echo Show 8 (owner-confirmed), with category-translation fixes visible in screenshots for all four visual languages. Other Alexa speech locales and public distribution remain in development. This repository currently hosts **documentation**, not a public installable release. Do not mistake this project for an officially certified or publicly available Alexa Skill.
 
 [English documentation](docs/en/README.md) · [Documentação em português](docs/pt-BR/README.md) · [Privacy policy drafts / Minutas de privacidade](docs/privacy/README.md) · [Development roadmap](ROADMAP.md) · [Alexa localization preparation](alexa/README.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
 
@@ -11,7 +11,7 @@
 
 HYBRID Studio is a single-product home dashboard experience integrated with Home Assistant, the Alexa Skill and an administrative Studio. The Studio allows the owner to configure the appearance and favorites for each display; the end-user screen remains simple and uncluttered.
 
-**Current validated baseline:** the owner validated the Studio visual design, the Fire TV dashboard, the bespoke HS sidebar icon, the Alexa invocation **“Alexa, abrir painel casa”**, and confirmed the **v0.0.28** visual-language selection and save across four languages on Studio, Fire TV 4K and Echo Show 8. The Spanish/French category labels were subsequently corrected and confirmed in **v0.0.29 Studio screenshots**; v0.0.29 physical-screen save/refresh remains to be verified. **This is a private pilot validation, not a public release.**
+**Current validated baseline:** the owner validated the Studio visual design, the Fire TV dashboard, the bespoke HS sidebar icon, the Alexa invocation **“Alexa, abrir painel casa”**, and confirmed the **v0.0.29** visual-language operation on Studio, Fire TV 4K and Echo Show 8 across four languages. Spanish/French category corrections are shown in Studio screenshots; the owner explicitly reported that the update works in all three environments. **This is a private pilot validation, not a public release.**
 
 **Product workflow:** *Studio configures. Dashboard presents. Alexa interacts.*
 
