@@ -29,6 +29,6 @@ O **HYBRID Studio** é o painel visual para Home Assistant, configurado no edito
 6. [Testes e critérios de entrega](testing.md)
 7. [Solução de problemas](troubleshooting.md)
 
-Complementos: [validação 0.0.28](../releases/v0.0.28.md), [validação 0.0.27](../releases/v0.0.27.md), [preparação Alexa internacional](../../alexa/README.md), [segurança](../../SECURITY.md), [roadmap](../../ROADMAP.md) e [decisões](../decisions.md).
+Complementos: [minutas de privacidade para revisão](../privacy/README.md), [validação 0.0.28](../releases/v0.0.28.md), [validação 0.0.27](../releases/v0.0.27.md), [preparação Alexa internacional](../../alexa/README.md), [segurança](../../SECURITY.md), [roadmap](../../ROADMAP.md) e [decisões](../decisions.md).
 
 **Produto único:** sem versões Community/Plus/Professional. Personalização de marca por cliente, gestão centralizada de instalações e suporte especializado ficam para depois.
