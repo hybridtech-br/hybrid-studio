@@ -8,7 +8,7 @@ Status as of **2026-12-11**. Milestones are plans, **not promises of completed i
 | 0.0.25 | Custom monochrome HS sidebar icon for Home Assistant | Pilot validated |
 | Alexa interaction | Invocation `painel casa` (pt-BR) | Compiled and device-tested by owner |
 | 0.0.26 | Initial context-scoped localization, en-US fallback and pt-BR catalog | Installed; owner validated; four regression expectations corrected during build |
-| **0.0.27** | **Complete dashboard + Studio localization; Studio-only per-screen language selection; visual preview and persistence; locale-aware states, regional formatting and regression tests** | **Not implemented / pending** |
+| **0.0.27** | **Studio-only per-screen en-US/pt-BR localization; translated preview and display; persisted language; localized states** | **Private pilot validated on Studio + Fire TV 4K after fixes. Other locales and comprehensive regional formatting remain pending.** |
 | 0.0.28 | International Alexa interaction models and invocation validation per locale | Planned |
 | Later | Safe installation on independent HA environments, onboarding, secrets, compatibility, updates and public deployment review | Planned |
 | Later | International volunteer testing, accessibility, documentation in additional languages | Planned |
@@ -25,7 +25,7 @@ Status as of **2026-12-11**. Milestones are plans, **not promises of completed i
 - Never change HA entities or devices as a side effect of display translation.
 - Do not modify the technical slug `hybrid_ha_painel` merely because the product was renamed HYBRID Studio.
 
-## Release gates for 0.0.27
+## v0.0.27 pilot validation and remaining release gates
 
 1. Preserve the working 0.0.26 source + backup and existing SQLite rows.
 2. Persist validated `locale` in **each screen profile**; migrate existing rows non-destructively using a default.
@@ -33,11 +33,11 @@ Status as of **2026-12-11**. Milestones are plans, **not promises of completed i
 4. Ensure actual TV/Echo output mirrors the selected Studio language, not an unrelated device's locale.
 5. Keep locale selection private to the Studio, with no on-screen end-user selector.
 6. Confirm themes, wallpaper, opacity, favorites ordering, remote navigation, authorization and controls unchanged.
-7. Run all existing Dockerfile test modules plus specific concurrent-locale and profile migration tests.
-8. Install only after backups; validate one pt-BR display and one en-US display without overwriting other profiles.
+7. Maintain all Dockerfile test modules; record evidence for concurrent-locale and profile migration regression testing before public release.
+8. The owner confirmed the English display on Fire TV 4K and Studio save revision 40. Cross-device pt-BR/en-US isolation still needs separate release-gate evidence.
 
 ## Deferred work and scope discipline
 
-There is **no completed 0.0.27 updater** in this repository. Do not mark this milestone complete based on an earlier plan or an illustrative prototype. No public pricing tiers or paid service promises are adopted.
+**v0.0.27 is validated in a private installation**, but a verified standalone public installer or consolidated exact final-source snapshot has **not** been published here. See [pilot validation](docs/releases/v0.0.27.md). No public pricing tiers or paid service promises are adopted.
 
 Any Alexa publication, international regional availability, licensing, privacy/legal obligations, hosting scaling or support commitment requires its own verification.
