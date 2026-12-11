@@ -1,0 +1,80 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "tableau maison",
+      "intents": [
+        {
+          "name": "AMAZON.CancelIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.HelpIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StopIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NavigateHomeIntent",
+          "samples": []
+        },
+        {
+          "name": "ShowDashboardIntent",
+          "slots": [],
+          "samples": [
+            "affiche le tableau de bord",
+            "montre le tableau de bord",
+            "ouvre le tableau de bord"
+          ]
+        },
+        {
+          "name": "RefreshDashboardIntent",
+          "slots": [],
+          "samples": [
+            "actualise le tableau de bord",
+            "rafraîchis le tableau de bord",
+            "mets à jour le tableau de bord"
+          ]
+        },
+        {
+          "name": "ShowRoomsIntent",
+          "slots": [],
+          "samples": [
+            "affiche les pièces",
+            "montre les pièces",
+            "liste les pièces"
+          ]
+        },
+        {
+          "name": "ShowDevicesIntent",
+          "slots": [],
+          "samples": [
+            "affiche les appareils",
+            "montre les appareils",
+            "liste les appareils"
+          ]
+        },
+        {
+          "name": "ShowSensorsIntent",
+          "slots": [],
+          "samples": [
+            "affiche les capteurs",
+            "montre les capteurs",
+            "liste les capteurs"
+          ]
+        },
+        {
+          "name": "ShowCamerasIntent",
+          "slots": [],
+          "samples": [
+            "affiche les caméras",
+            "montre les caméras",
+            "liste les caméras"
+          ]
+        }
+      ],
+      "types": []
+    }
+  }
+}
