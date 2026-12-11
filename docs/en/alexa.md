@@ -29,6 +29,10 @@ Alexa voice interaction models are separate from display localization. To launch
 - Session/navigation behavior is constrained by Alexa's supported APL and device/runtime policies; it should not be advertised as a persistent custom TV application independent of Alexa.
 - Public Alexa Skill publication/certification remains future work.
 
+## Privacy and certification
+
+The bilingual [privacy-policy review drafts](../privacy/README.md) document confirmed and unresolved data flows. **Do not use the drafts as approved policy URLs** or submit the Skill for certification until the responsible entity, privacy contact, deletion/retention handling and reviewer access have been confirmed.
+
 ## Preparing additional languages
 
 The v0.0.27 Studio language selector is **visual only**. International voice interaction models must be configured, built and tested separately in the Amazon developer console. Drafts, the locale matrix and validation checklist are in [alexa/](../../alexa/README.md). No additional Alexa locale has been compiled or activated by these documents.
