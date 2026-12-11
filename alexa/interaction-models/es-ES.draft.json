@@ -1,0 +1,80 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "panel hogar",
+      "intents": [
+        {
+          "name": "AMAZON.CancelIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.HelpIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StopIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NavigateHomeIntent",
+          "samples": []
+        },
+        {
+          "name": "ShowDashboardIntent",
+          "slots": [],
+          "samples": [
+            "mostrar el panel",
+            "abrir el panel",
+            "ver el panel"
+          ]
+        },
+        {
+          "name": "RefreshDashboardIntent",
+          "slots": [],
+          "samples": [
+            "actualizar el panel",
+            "recargar el panel",
+            "actualizar los datos"
+          ]
+        },
+        {
+          "name": "ShowRoomsIntent",
+          "slots": [],
+          "samples": [
+            "mostrar las habitaciones",
+            "ver habitaciones",
+            "listar habitaciones"
+          ]
+        },
+        {
+          "name": "ShowDevicesIntent",
+          "slots": [],
+          "samples": [
+            "mostrar dispositivos",
+            "ver dispositivos",
+            "listar dispositivos"
+          ]
+        },
+        {
+          "name": "ShowSensorsIntent",
+          "slots": [],
+          "samples": [
+            "mostrar sensores",
+            "ver sensores",
+            "listar sensores"
+          ]
+        },
+        {
+          "name": "ShowCamerasIntent",
+          "slots": [],
+          "samples": [
+            "mostrar cámaras",
+            "ver cámaras",
+            "listar cámaras"
+          ]
+        }
+      ],
+      "types": []
+    }
+  }
+}
