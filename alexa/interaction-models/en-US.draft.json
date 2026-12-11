@@ -1,0 +1,80 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "home dashboard",
+      "intents": [
+        {
+          "name": "AMAZON.CancelIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.HelpIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StopIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NavigateHomeIntent",
+          "samples": []
+        },
+        {
+          "name": "ShowDashboardIntent",
+          "slots": [],
+          "samples": [
+            "show the dashboard",
+            "open the home dashboard",
+            "show my dashboard"
+          ]
+        },
+        {
+          "name": "RefreshDashboardIntent",
+          "slots": [],
+          "samples": [
+            "refresh the dashboard",
+            "update the dashboard",
+            "reload the dashboard"
+          ]
+        },
+        {
+          "name": "ShowRoomsIntent",
+          "slots": [],
+          "samples": [
+            "show the rooms",
+            "list rooms",
+            "open rooms"
+          ]
+        },
+        {
+          "name": "ShowDevicesIntent",
+          "slots": [],
+          "samples": [
+            "show devices",
+            "list devices",
+            "open devices"
+          ]
+        },
+        {
+          "name": "ShowSensorsIntent",
+          "slots": [],
+          "samples": [
+            "show sensors",
+            "list sensors",
+            "open sensors"
+          ]
+        },
+        {
+          "name": "ShowCamerasIntent",
+          "slots": [],
+          "samples": [
+            "show cameras",
+            "list cameras",
+            "open cameras"
+          ]
+        }
+      ],
+      "types": []
+    }
+  }
+}
