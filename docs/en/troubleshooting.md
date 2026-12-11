@@ -32,6 +32,13 @@
 - In the current app, read-only sensor states and light/switch controls have different eligibility.
 - Studio favorites are presentation settings, not device enrollment or authorization overrides.
 
+## Screen language is not reflected on TV
+
+- Check that you selected the intended device's screen in Studio and pressed **Save** after changing **Screen language**.
+- A translated preview alone does not confirm persistence. Look for a successful **Configuration saved. Revision ...** message.
+- A `Save failed: 400` seen on an early v0.0.27 patch was caused by translated theme/background labels replacing internal stored enum values. Apply the **validated final save fix**, preserving existing SQLite data. Do not edit DB enum values manually.
+- Confirm the TV opens or refreshes the same registered screen profile; a different device may have a separate locale.
+
 ## Change not showing on TV
 
 - Check Studio save status/revision and selected display profile.
