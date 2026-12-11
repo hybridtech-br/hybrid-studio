@@ -5,7 +5,7 @@
 
 > **Project status / Estado:** private installation validated through **v0.0.28** for visual display localization in **English (US), Portuguese (Brazil), Spanish (Spain) and French (France)**, on Studio, Fire TV Stick 4K and Echo Show 8 (owner-confirmed). Other Alexa speech locales and public distribution remain in development. This repository currently hosts **documentation**, not a public installable release. Do not mistake this project for an officially certified or publicly available Alexa Skill.
 
-[English documentation](docs/en/README.md) · [Documentação em português](docs/pt-BR/README.md) · [Development roadmap](ROADMAP.md) · [Alexa localization preparation](alexa/README.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
+[English documentation](docs/en/README.md) · [Documentação em português](docs/pt-BR/README.md) · [Privacy policy drafts / Minutas de privacidade](docs/privacy/README.md) · [Development roadmap](ROADMAP.md) · [Alexa localization preparation](alexa/README.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 ## What is HYBRID Studio?
 
