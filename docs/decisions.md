@@ -23,7 +23,3 @@
 ## D-006 — Safety, continuity and independent environments
 
 **Accepted.** Avoid destructive installation changes. Existing Home Assistant entities/data and profiles are protected. Do not embed residence-specific domains, user IDs, tokens, IP addresses or credentials in distributable code. Current Alexa allowlist/endpoint is a pilot, not general user onboarding.
-
-## D-007 — Four development premises
-
-**Accepted.** Truth first, zero additional development cost, no skipped essential steps, independent project documents. Efficiency means fewer redundant steps, **not** weaker validation.
