@@ -1,4 +1,4 @@
-# Setup & configuration — existing pilot only
+# Setup & configuration — existing pilot only (v0.0.27)
 
 **Not a public installation guide.** No verified turnkey installer for other homes has been released. The notes below describe the **existing source** for a technically competent maintainer and must not be used to claim public support.
 
@@ -13,7 +13,7 @@
 
 ## Existing app manifest (source v0.0.26)
 
-- Technical slug `hybrid_ha_painel`, version `0.0.26`, `aarch64`.
+- Technical slug `hybrid_ha_painel`, version `0.0.27` in the validated pilot, `aarch64`.
 - Ingress enabled on port 8099, admin panel title HYBRID Studio.
 - `homeassistant_api: true`, `host_network: false`, `full_access: false`.
 - `log_level`: debug/info/warning/error; avoid verbose debug in regular operation.
@@ -31,7 +31,7 @@
 3. The Dockerfile runs six Python test modules during an image build, failing closed on assertion errors.
 4. Verify app start and Home Assistant sidebar ingress.
 5. Open the Skill on each target Alexa display to register its screen. Refresh Studio to see the screen.
-6. Configure the display, preview and save; reopen/refresh the device view for published changes.
+6. Configure the display, including **Screen language** (English US or Portuguese BR), preview and **Save**; reopen/refresh the device view for changes. The owner confirmed the saved language on F4K after the save 400 fix.
 7. Confirm Alexa authentication and APL input only through normal supported device tests.
 
 The sidebar HS icon is an optional custom frontend module and requires corresponding HA `frontend.extra_module_url` setup. A regular Home Assistant upgrade may require compatibility review.
