@@ -28,3 +28,7 @@ Alexa voice interaction models are separate from display localization. To launch
 - Another Fire TV HD was in testing scope, but equivalent full validation is not established here.
 - Session/navigation behavior is constrained by Alexa's supported APL and device/runtime policies; it should not be advertised as a persistent custom TV application independent of Alexa.
 - Public Alexa Skill publication/certification remains future work.
+
+## Preparing additional languages
+
+The v0.0.27 Studio language selector is **visual only**. International voice interaction models must be configured, built and tested separately in the Amazon developer console. Drafts, the locale matrix and validation checklist are in [alexa/](../../alexa/README.md). No additional Alexa locale has been compiled or activated by these documents.
