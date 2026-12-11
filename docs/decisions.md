@@ -14,7 +14,7 @@
 
 ## D-004 — English fallback, local catalogs
 
-**Accepted.** en-US is the system fallback. pt-BR is supported and should continue in existing Portuguese installations. Locale selection shall be per-screen for display after 0.0.27; Alexa locale and invocation are configured independently.
+**Accepted.** en-US is the system fallback. pt-BR is supported and should continue in existing Portuguese installations. Visual locale is persisted per screen in the private v0.0.27 pilot; Alexa locale and invocation remain independently configured.
 
 ## D-005 — Alexa invocation in Brazil
 
