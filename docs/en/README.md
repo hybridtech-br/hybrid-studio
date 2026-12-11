@@ -29,6 +29,6 @@ HYBRID Studio is a Home Assistant visual dashboard configured centrally in the S
 6. [Testing & release gates](testing.md)
 7. [Troubleshooting](troubleshooting.md)
 
-Also read [v0.0.28 pilot validation](../releases/v0.0.28.md), [v0.0.27 pilot validation](../releases/v0.0.27.md), [Alexa locale preparation](../../alexa/README.md), [security](../../SECURITY.md), [roadmap](../../ROADMAP.md) and [decisions](../decisions.md).
+Also read [privacy policy review drafts](../privacy/README.md), [v0.0.28 pilot validation](../releases/v0.0.28.md), [v0.0.27 pilot validation](../releases/v0.0.27.md), [Alexa locale preparation](../../alexa/README.md), [security](../../SECURITY.md), [roadmap](../../ROADMAP.md) and [decisions](../decisions.md).
 
 **Product stance:** one fully featured edition, no Community/Plus/Professional split. Specialized support, white-label branding and multi-site administration are deferred.
