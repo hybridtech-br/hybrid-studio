@@ -24,8 +24,6 @@ Status as of **2026-12-11**. Milestones are plans, **not promises of completed i
 - Locale controls UI text, not Alexa voice recognition: a configured Alexa locale/interaction model is a separate requirement.
 - Never change HA entities or devices as a side effect of display translation.
 - Do not modify the technical slug `hybrid_ha_painel` merely because the product was renamed HYBRID Studio.
-- The four standing development premises are truth, zero added development cost, no skipped essential steps, and separation of projects.
-- Optimize engineering time by bundling automated checks, without dropping essential safety verifications.
 
 ## Release gates for 0.0.27
 
