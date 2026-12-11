@@ -8,7 +8,7 @@
 
 HYBRID Studio is a project presented by **HYBRID Tecnologia & Sustentabilidade** under the HYBRID brand.
 
-**Public general contact:** [contato@hybridtech.com.br](mailto:contato@hybridtech.com.br), listed on the public [hybridtech.com.br](https://www.hybridtech.com.br/) website. **It remains to be confirmed whether this mailbox will process data-subject requests, and which formal legal entity/controller and data-protection contact should be named.**
+**Official privacy and data-subject request contact:** [contato@hybridtech.com.br](mailto:contato@hybridtech.com.br), expressly authorized by the project owner on December 11, 2026. The formal legal controller identity and, where required, data-protection officer information remain to be established.
 
 For future self-hosted installations, the roles of the software provider, household operator, hosting provider and Alexa Skill developer must be defined before public distribution.
 
@@ -70,7 +70,7 @@ No safeguard guarantees absolute security. Home Assistant installations, network
 
 Depending on applicable law, individuals may have rights relating to confirmation of processing, access, rectification, sharing information, objections, portability and deletion, subject to legal conditions and exceptions.
 
-**Proposed contact channel, subject to operational confirmation:** [contato@hybridtech.com.br](mailto:contato@hybridtech.com.br).
+**Official contact for information, access and erasure requests:** [contato@hybridtech.com.br](mailto:contato@hybridtech.com.br). Receiving a request does not itself erase data; the handling and deletion procedures still require documentation and verification.
 
 Requests for access or erasure will require appropriate identity verification and documented handling procedures. Disabling the Skill or uninstalling the app **does not by itself guarantee deletion** of databases, backups or logs. There is not yet a publicly documented self-service deletion flow, which must be defined before distribution.
 
@@ -84,6 +84,6 @@ Material changes will be versioned in the product repository, with appropriate n
 
 ## 11. Approval blockers
 
-This draft requires confirmation of **(a)** legal controller identity and role; **(b)** working privacy-contact channel; **(c)** retention and erasure schedule including logs/backups; **(d)** verified deletion procedure; **(e)** vendors, data flows and any international transfers; **(f)** legal basis by purpose; and **(g)** whether future independent installations differ from the pilot.
+This draft requires confirmation of **(a)** legal controller identity and role; **(c)** retention and erasure schedule including logs/backups; **(d)** verified deletion procedure; **(e)** vendors, data flows and any international transfers; **(f)** legal basis by purpose; and **(g)** whether future independent installations differ from the pilot.
 
 **Until these items are resolved, do not label this draft as an approved final privacy policy.**
