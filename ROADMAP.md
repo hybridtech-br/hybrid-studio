@@ -28,6 +28,13 @@ Status as of **2026-12-11**. Milestones are plans, **not promises of completed i
 - Never change HA entities or devices as a side effect of display translation.
 - Do not modify the technical slug `hybrid_ha_painel` merely because the product was renamed HYBRID Studio.
 
+## v0.0.30 DEV6 — dual architecture test VM support (not deployed)
+
+- The isolated HA-Dev VM was confirmed running **HAOS 18.4 / Core 2026.12.2 / Supervisor 2026.12.2** on **amd64**. Its SSH application does not expose the host's local app source directory, so deployment must use the Supervisor-supported **local_apps** share (available through the Samba share app) rather than writing to the SSH container's filesystem.
+- Prior DEV5 manifest/build declared only `aarch64`; DEV6 adds `amd64` without removing `aarch64`, using the existing Python 3.13 slim base. Adds a read-only packaging audit assertion and test for both architectures.
+- Private ZIP `HYBRID_Studio_v0.0.30_DEV6.zip` stored in the project Google Drive folder. SHA-256: `aadca2df1279d38c44c21195a941fb20a858a20f0ace19366c8eb9200d5792e7` (matched Drive metadata). Python compilation, five focused deployment-audit tests, APL resource audit (9 documents, 3 resources) and ZIP integrity check passed.
+- **Not yet verified:** Docker build, Flask-dependent suites, actual HA-Dev app start, and runtime behavior. Keep the private production v0.0.29 unchanged.
+
 ## v0.0.30 DEV5 — strict APL asset serving and VM validation gate (not deployed)
 
 - Private candidate `HYBRID_Studio_v0.0.30_DEV5.zip` stored in owner's `HYBRID Studio` Google Drive folder; its SHA-256 is `94374a6bf106d7d87b8d70a8ded10c3db1bff295cbaac7c08d5212431880052a`, confirmed against Drive metadata. Not a publicly released installer.
