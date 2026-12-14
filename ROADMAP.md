@@ -92,3 +92,23 @@ The owner confirmed all four **visual** languages function on HYBRID Studio, Fir
 **v0.0.27 is validated in a private installation**, but a verified standalone public installer or consolidated exact final-source snapshot has **not** been published here. See [pilot validation](docs/releases/v0.0.27.md). No public pricing tiers or paid service promises are adopted.
 
 Any Alexa publication, international regional availability, licensing, privacy/legal obligations, hosting scaling or support commitment requires its own verification.
+
+## Backlog aprovado pelo proprietário — 2026-12-14 (após validação DEV8)
+
+As duas melhorias abaixo ficam para ciclos DEV futuros, após os gates de comunicação segura Alexa ↔ HA-Dev e validação operacional. Numeração proposta, sujeita à sequência real de correções; não constitui implementação nem release.
+
+| Ciclo proposto | Melhoria | Estado |
+|---|---|---|
+| DEV10 ou posterior | Opacidade inicial de 50% para novos perfis de tela | Planejado |
+| DEV11 ou posterior | Fundo personalizado escolhido pelo usuário, além de HYBRID e Sólido | Planejado |
+
+### Opacidade inicial
+- Confirmar a origem do padrão de 70% relatado pelo proprietário e a semântica opacidade versus transparência no Studio e APL. Definir 50% como valor inicial de novos perfis, preservar valores já salvos e manter o controle ajustável.
+- Testar criação, salvamento, reinício, migração não destrutiva e consistência Studio/APL nos quatro idiomas.
+
+### Fundo personalizado por tela
+- Preservar HYBRID e Sólido; estudar opção de imagem escolhida pelo usuário (preferencialmente upload local, sem serviço pago), prévia, ajuste de enquadramento e retorno ao padrão. Persistir escolha por perfil no SQLite, sem traduzir nomes definidos pelo usuário.
+- Validar formatos, limites de tamanho, segurança do upload e armazenamento isolado; disponibilizar somente recursos autorizados necessários ao APL via HTTPS, sem expor arquivos privados ou a administração. Confirmar suporte nos perfis APL e legibilidade em telas pequenas e TVs.
+- Testar persistência, isolamento entre telas, quatro idiomas, temas, regressões e custo zero. Não confundir personalização de fundo com identidade visual corporativa por cliente, que continua adiada.
+
+Nenhuma alteração no código, pacote DEV8, Skill de produção ou instalação 0.0.29 é autorizada por este registro de planejamento.
