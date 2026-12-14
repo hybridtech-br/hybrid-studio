@@ -1,163 +1,256 @@
-# Product roadmap / Roteiro de produto
+# HYBRID Studio — Product Roadmap
 
-Status as of **2026-12-11**. Milestones are plans, **not promises of completed implementation**. The project is a **single complete edition**, never Community/Plus/Professional.
+**Last updated:** 2026-12-14  
+**Production baseline:** v0.0.29 — validated private pilot  
+**Development baseline:** v0.0.31 (DEV8.1) — validated in HA-Dev and privately archived  
+**Next milestone:** DEV9 — Amazon integration feasibility study
 
-| Milestone | Goal | Status |
+HYBRID Studio is a single complete edition. Milestones describe approved plans and documented evidence, not promises of implementation, hardware certification, or public availability.
+
+## 1. Product principles
+
+- Truth and evidence first; zero additional development cost; no skipped development gates; no mixing of documentation from unrelated projects.
+- Studio configures, the dashboard presents, and Alexa interacts.
+- Discover and classify supported devices automatically. Ordinary users must not need YAML, technical entity IDs, or manual device-type implementation.
+- Keep discovery and read-only visibility separate from control authorization. Deny control by default and provide straightforward graphical permission management.
+- Configure display language in Studio, independently for each screen. English (en-US) is the default/fallback; Brazilian Portuguese (pt-BR), Spanish (es-ES), and French (fr-FR) are supported display locales.
+- Preserve user-defined Home Assistant room, device, and entity names. Display localization must never modify entities or devices.
+- Alexa voice locale and interaction-model availability are separate from display localization.
+- Preserve the technical slug `hybrid_ha_painel`, existing profiles, revisions, and user settings through non-destructive upgrades.
+- Maintain one complete edition; no Community, Plus, or Professional tiers.
+
+## 2. Milestone overview
+
+| Version / cycle | Scope | Status |
 |---|---|---|
-| 0.0.24 | Studio responsiveness, visual identity, light/dark artwork, Fire TV dashboard | Pilot validated |
-| 0.0.25 | Custom monochrome HS sidebar icon for Home Assistant | Pilot validated |
-| Alexa interaction | Invocation `painel casa` (pt-BR) | Compiled and device-tested by owner |
-| 0.0.26 | Initial context-scoped localization, en-US fallback and pt-BR catalog | Installed; owner validated; four regression expectations corrected during build |
-| **0.0.27** | **Studio-only per-screen en-US/pt-BR localization; translated preview and display; persisted language; localized states** | **Private pilot validated on Studio + Fire TV 4K after fixes. Other locales and comprehensive regional formatting remain pending.** |
-| **0.0.28** | Visual language expansion: Spanish (es-ES), French (fr-FR), existing en-US/pt-BR; Alexa interaction model drafts | **Pilot validated on Studio, Fire TV 4K and Echo Show 8 for all four display languages. Alexa voice locales not activated; translation polish pending.** |
-| **0.0.29** | Correct the remaining categories in es-ES/fr-FR | **Owner validated on Studio, Fire TV 4K and Echo Show 8** |
-| **0.0.30 development candidate** | Reconstruct 0.0.29 source with SHA-256 checks; add offline installation-readiness diagnostics and regression tests | **Local development only; no owner/device validation or public release** |
-| Next | Replace pilot-specific hardcoded APL asset URLs, prove independent deployment and run full Docker/device regression | In progress; release-blocking |
-| Later | Independent HA onboarding, secrets, compatibility, updates and public deployment review | Planned |
-| Later | International volunteer testing, accessibility, documentation in additional languages | Planned |
-| Later (deferred) | Customer visual identity, centralized multi-installation management, specialized technical support | Deferred |
+| v0.0.24 | Responsive Studio, visual identity, light/dark artwork, Fire TV dashboard | Private pilot validated |
+| v0.0.25 | Custom monochrome HS sidebar icon | Private pilot validated |
+| v0.0.26 | Context-scoped localization and en-US fallback | Private pilot validated |
+| v0.0.27 | Independent en-US/pt-BR screen profiles | Private pilot validated |
+| v0.0.28 | es-ES/fr-FR display expansion | Private pilot validated |
+| v0.0.29 | Remaining Spanish/French category corrections | Current validated production baseline |
+| v0.0.30 / DEV1–DEV6 | Source reconstruction, portability, readiness and architecture support | Historical development stages |
+| v0.0.30 / DEV8 | Independent Alexa communication and APL simulator validation | Superseded by DEV8.1 |
+| v0.0.31 / DEV8.1 | Control authorization, native CORS, Device Lab and logical compatibility matrix | Development cycle closed; private archive verified |
+| DEV9 | Comparative Amazon integration and device identification study | Next — planned |
+| DEV10 | Implement technically viable and secure DEV9 results | Planned |
+| DEV11 or later | Initial opacity of 50% for new profiles | Planned |
+| DEV12 or later | Background catalog of up to 22 options | Planned |
+| DEV11 or later, scheduling TBD | Extended HA device classification and graphical permissions | Mandatory product requirements; implementation pending |
+| Future | Independent onboarding, release review, accessibility and international testing | Planned |
+| Deferred | Customer branding, centralized multi-installation management, specialized support | Deferred |
 
-## Product rules
+The DEV numbering above is a planning sequence, not a commitment to a release date. Security and operational blockers take precedence over cosmetic improvements. No separate DEV7 evidence is recorded in the preceding roadmap.
 
-- Studio configures; dashboard presents; Alexa interacts.
-- Language selectors belong **in Studio**, not on TVs/Echo Shows.
-- One screen may use Portuguese while another uses English.
-- English (en-US) is the default/fallback; pt-BR must remain usable on the owner's installation.
-- Never translate user-entered HA room/device/entity names.
-- Locale controls UI text, not Alexa voice recognition: a configured Alexa locale/interaction model is a separate requirement.
-- Never change HA entities or devices as a side effect of display translation.
-- Do not modify the technical slug `hybrid_ha_painel` merely because the product was renamed HYBRID Studio.
+## 3. Current development baseline — v0.0.31 DEV8.1
 
-## v0.0.30 DEV6 — dual architecture test VM support (not deployed)
+### 3.1 Deployment and security
 
-- The isolated HA-Dev VM was confirmed running **HAOS 18.4 / Core 2026.12.2 / Supervisor 2026.12.2** on **amd64**. Its SSH application does not expose the host's local app source directory, so deployment must use the Supervisor-supported **local_apps** share (available through the Samba share app) rather than writing to the SSH container's filesystem.
-- Prior DEV5 manifest/build declared only `aarch64`; DEV6 adds `amd64` without removing `aarch64`, using the existing Python 3.13 slim base. Adds a read-only packaging audit assertion and test for both architectures.
-- Private ZIP `HYBRID_Studio_v0.0.30_DEV6.zip` stored in the project Google Drive folder. SHA-256: `aadca2df1279d38c44c21195a941fb20a858a20f0ace19366c8eb9200d5792e7` (matched Drive metadata). Python compilation, five focused deployment-audit tests, APL resource audit (9 documents, 3 resources) and ZIP integrity check passed.
-- **Not yet verified:** Docker build, Flask-dependent suites, actual HA-Dev app start, and runtime behavior. Keep the private production v0.0.29 unchanged.
+DEV8.1 was authorized on 2026-12-14 to correct two issues discovered during DEV8: the navigation layer replaced the configured control allowlist with discovered entities, and APL image CORS depended on an external response-header rule.
 
-## v0.0.30 DEV5 — strict APL asset serving and VM validation gate (not deployed)
+The verified DEV8 package was used as the source: 60 of 66 original files were preserved byte for byte, six modified, and one validation note added.
 
-- Private candidate `HYBRID_Studio_v0.0.30_DEV5.zip` stored in owner's `HYBRID Studio` Google Drive folder; its SHA-256 is `94374a6bf106d7d87b8d70a8ded10c3db1bff295cbaac7c08d5212431880052a`, confirmed against Drive metadata. Not a publicly released installer.
-- The HTTP image route now uses the exact same allowlist as the APL URL builder and deployment audit. Unknown image selectors produce a **404** rather than returning the default logo as a misleading 200 response.
-- **129 of 131 discovered offline unit tests passed.** The same two Flask-dependent navigation tests did not pass in this sandbox; the full `services.selftest` suite and Docker build remain unexecuted because Flask and Docker are unavailable here. Python syntax compilation, focused offline suites and ZIP integrity passed. The separate offline deployment audit examined 9 APL documents and 3 referenced assets and passed.
-- **Next gate:** independent Home Assistant OS VM with a new, unrelated test configuration; never restore the real household backup, upload secrets to the repository or redirect the production Alexa Skill. Execute Docker build/dependency tests and negative HTTP checks (valid/invalid image selectors), then separately validate test Skill APL on physical hardware if possible.
-- Do **not** update the validated v0.0.29 production installation with this DEV5 candidate.
+- Preserve automatic discovery and read-only favorites.
+- Require explicit authorization for eligible light/switch controls; reject empty or invalid allowlists.
+- Intersect the persisted allowlist with discovered eligible entities and revalidate authorization before execution. A revocation saved before the next authenticated request must block previously issued actions.
+- Provide native CORS only for valid public image responses; do not expand exposed routes or permissions.
+- Preserve the original DEV8 package, technical slug, architecture support, 19-screen database and laboratory options.
 
-## v0.0.30 DEV4 — isolated package portability audit (not deployed)
+The initial offline candidate passed 132/134 ordinary tests; two Flask-dependent navigation flows failed because Flask was unavailable and passed separately with a simulated Studio boundary. Python compilation, ZIP integrity and deployment audit passed. These initial limitations were subsequently superseded by the successful Docker build and full test suite on HA-Dev.
 
-- Private package `HYBRID_Studio_v0.0.30_DEV4.zip` stored in the owner's Google Drive `HYBRID Studio` folder (not a public code release). Google Drive SHA-256 verification matched the local ZIP: `835b5917f80501c9001f5abbf1b9b62088d99a573360436ebeaa6df37bc2ddba`.
-- Added read-only `services.deployment_audit` to verify the optional APL manifest setting, preserved technical slug, JSON syntax/placeholder references and locally available image assets, without contacting Home Assistant or exposing household configuration.
-- Three new regression tests verify success and intentional failure when a referenced image is absent or the optional setting is improperly defaulted. Nine APL JSON documents and three referenced image resources were inspected.
-- **Local unit-test outcome: 126 passed of 128 discovered; one error and one failure in navigation tests** associated with missing Flask (the full security suite `services.selftest` could not initialize). Flask could not be downloaded in the isolated runtime because package-index network access was unavailable. Python compilation and ZIP integrity checks passed.
-- The full Docker test layer remains configured to run the new tests once dependencies are available. **Neither Docker build nor real HA/Alexa device tests were completed.** Do not replace the validated private 0.0.29 installation with DEV4.
+The corrective version was deployed only to the isolated amd64 HA-Dev environment, running Home Assistant Core 2026.12.2, after verified backups. The production v0.0.29 installation and Skill remained unchanged.
 
-## v0.0.30 DEV3 — Supervisor options upgrade compatibility (not deployed)
+### 3.2 Validation results
 
-- Private development ZIP `HYBRID_Studio_v0.0.30_DEV3.zip` stored in owner's private **HYBRID Studio** Google Drive folder, SHA-256 `c3ad4b3a59cd16549f91360eca08a151d6cc0c213e849fbad57f56567e62f220` (checked against Drive metadata).
-- Corrected an upgrade/startup blocker: the new APL asset origin is a genuinely optional HA app option (`str?`, absent from manifest default options). Missing or inherited empty values keep the historical origin **for existing pilot compatibility only**; configured invalid nonempty HTTPS origins remain rejected.
-- The read-only readiness report flags missing/empty asset origin for **new independent installations** so users do not mistake legacy fallback for an isolated configuration.
-- **103 focused tests passed**, including migration compatibility and URL validation; Python syntax and ZIP contents were checked. The full Flask-dependent security suite and two navigation tests remain unavailable/failing in this environment and must pass before deployment.
-- No HA/RPi5 files, app options, database or live Skill were changed. **DEV3 must not be installed over validated v0.0.29.**
+| Validation | Evidence / outcome |
+|---|---|
+| Docker build and automated suite | 185/185 tests across 10 modules, including Flask and control policy |
+| External image resources | 5/5 HTTPS responses: HTTP 200 and `Access-Control-Allow-Origin: *` |
+| CORS independence | DEV-only hostname cache purge; external CORS rule disabled; logo and wallpaper rendered in Amazon APL simulator |
+| Administrative routes | Not exposed through the DEV public tunnel |
+| Screen database | Original 19 screen records preserved during upgrade |
+| Device Lab | 8 areas; 48 functional entities and 48 helpers; 96/96 available |
+| Device Lab isolation | Pre-existing areas and external entity associations preserved |
+| Functional operation | Discovery, favorites, main navigation, state display and selective light/switch control validated |
+| Control revocation | Automated test passed; allowlist restored empty; new session displays no controls |
+| Old-session manual revocation | Inconclusive because the session expired |
+| Logical profile/language matrix | 72/72 combinations; four locales; 18 simulated screen records |
+| APL directive generation | 288/288; zero failures; execution time 0.64 seconds |
+| Directive size | Maximum 18,797 bytes against internal 20,000-byte limit; 1,203 bytes remaining |
+| SQLite persistence | Integrity check passed; 18 profiles and 72 history entries before additional isolation test |
+| Screen isolation | Passed in the disposable test database |
+| Physical hardware / viewport certification | Pending; not established by the logical matrix |
 
-## v0.0.30 DEV2 — APL asset origin isolation
+The Device Lab contains 15 lights, 13 switches and 20 sensors (eight temperature, eight humidity and four power sensors). The matrix ran without network access or a mounted operational volume. It exercises logical grid/theme settings, not actual device resolutions, APL runtimes, hardware emulation, automatic model identification, or rendering across every viewport.
 
-- Private development ZIP: `HYBRID_Studio_v0.0.30_DEV2.zip`, archived in the owner's **private** Google Drive folder `HYBRID Studio` (not published in this repository).
-- Package SHA-256: `33c0ed33cb1fafc5225b610b2bfca6d6e717d38afe9f00f3173317c25549a004` (the stored Google Drive checksum matched the local build).
-- Implemented configurable HTTPS APL asset origin and template substitution, eliminating embedded pilot URLs from APL documents and navigation rendering. Historic hostname remains only as a compatibility fallback if an existing installation omits the new setting.
-- 101 focused offline tests passed; Python syntax checks passed and the ZIP container passed verification.
-- **Still blocked:** Docker/security suite and navigation tests in an environment with required dependencies; check Home Assistant option merging on upgrade before in-place installation; verify physical Alexa devices; account-linking and independent multi-home deployment are not implemented.
-- **Do not install DEV2 over the validated 0.0.29 pilot.**
+Manual revocation evidence: the last switch-off event occurred at 19:22:06 and Gunicorn initialized at 19:22:33 (UTC-03) on 2026-12-14. The exact time at which revocation was saved is unknown. No post-restart activation was established. Do not treat the old-session manual test as either a proven pass or a proven security failure.
 
-## v0.0.30 development candidate (not deployed)
+Matrix evidence: `Texto colado(20261214-223724).txt`, final matrix section.
 
-A private development package was locally reconstructed from the archived 0.0.26 source and the 0.0.27–0.0.29 patch chain with SHA-256 validation. Eight offline configuration-readiness tests were added and passed. A complete Docker integration test has not run; Flask is missing in the development runtime, preventing the security suite from starting and causing two navigation tests to fail. **Pilot-specific hardcoded APL asset URLs remain a portability blocker.** This is not a production release or an instruction to replace the running 0.0.29 installation.
+### 3.3 Archive and closure
 
-## v0.0.28 status
+- Package: `HYBRID_Studio_v0.0.31_DEV8.1.zip`
+- Size: 4,193,672 bytes
+- SHA-256: `284acb5594965180d932d2a4b29b77d396dfb322f221ced05ec7624dca056a63`
+- Privately archived in the owner's HYBRID Studio Google Drive folder on 2026-12-14; size and SHA-256 confirmed against Drive metadata; not shared publicly.
+- Development cycle closed within the documented logical and operational validation scope. Hardware/viewport validation and public release remain separate gates. DEV9 may begin as a study.
+- Reported additional cost: zero.
 
-The owner confirmed all four **visual** languages function on HYBRID Studio, Fire TV Stick 4K and Echo Show 8. Screenshots showed Spanish and French previews still displaying English category terms such as `Lighting` and `Switch`; these are tracked as translation-coverage defects rather than failures of screen-language selection. See [validation report](docs/releases/v0.0.28.md). The Amazon Alexa models outside pt-BR are **not activated or certified**.
+## 4. Upcoming development milestones
 
-## v0.0.27 pilot validation and remaining release gates
+### 4.1 DEV9 — Amazon integration and automatic device identification
 
-1. Preserve the working 0.0.26 source + backup and existing SQLite rows.
-2. Persist validated `locale` in **each screen profile**; migrate existing rows non-destructively using a default.
-3. Localize Studio controls, messages, navigation labels, APL presentation data and dynamic states consistently.
-4. Ensure actual TV/Echo output mirrors the selected Studio language, not an unrelated device's locale.
-5. Keep locale selection private to the Studio, with no on-screen end-user selector.
-6. Confirm themes, wallpaper, opacity, favorites ordering, remote navigation, authorization and controls unchanged.
-7. Maintain all Dockerfile test modules; record evidence for concurrent-locale and profile migration regression testing before public release.
-8. The owner confirmed the English display on Fire TV 4K and Studio save revision 40. Cross-device pt-BR/en-US isolation still needs separate release-gate evidence.
+Owner-approved priority, 2026-12-14. Compare:
 
-## Deferred work and scope discipline
+| Approach | Research target |
+|---|---|
+| [Alexa Media Player (HACS)](https://github.com/alandtse/alexa_media_player) | Inventory, device identification and authentication |
+| [Alexa Devices (native Home Assistant integration)](https://www.home-assistant.io/integrations/alexa_devices/) | Official HA integration capabilities and device metadata |
+| [Login with Amazon (LWA)](https://developer.amazon.com/login-with-amazon) | Official authentication and account-linking mechanisms |
 
-**v0.0.27 is validated in a private installation**, but a verified standalone public installer or consolidated exact final-source snapshot has **not** been published here. See [pilot validation](docs/releases/v0.0.27.md). No public pricing tiers or paid service promises are adopted.
+Evaluate multifactor authentication, Echo/Fire TV discovery, device names and models, reliable correlation of inventory identifiers with the Custom Skill deviceId, account linking, API authorization and stability, licensing, privacy, revocation, dependencies, and zero additional cost.
 
-Any Alexa publication, international regional availability, licensing, privacy/legal obligations, hosting scaling or support commitment requires its own verification.
+Prefer official mechanisms and reuse existing integrations without giving Studio direct access to passwords or TOTP secrets. Explicitly assess the risks and applicable terms of unofficial APIs. Never infer an exact model solely from display resolution.
 
-## Backlog aprovado pelo proprietário — 2026-12-14 (após validação DEV8)
+**Deliverable:** comparative feasibility study with a documented recommendation, limitations and proposed DEV10 acceptance criteria. No implementation, dependency installation, or production changes are implied by this study.
 
-As duas melhorias abaixo ficam para ciclos DEV futuros, após os gates de comunicação segura Alexa ↔ HA-Dev e validação operacional. Numeração proposta, sujeita à sequência real de correções; não constitui implementação nem release.
+### 4.2 DEV10 — Implement viable DEV9 findings
 
-| Ciclo proposto | Melhoria | Estado |
-|---|---|---|
-| DEV10 | Implementações decorrentes do estudo DEV9, condicionadas à viabilidade técnica e segurança | Planejado |
-| DEV11 ou posterior | Opacidade inicial de 50% para novos perfis de tela | Planejado |
-| DEV12 ou posterior | Fundo personalizado escolhido pelo usuário, além de HYBRID e Sólido | Planejado |
+Implement technically demonstrated, secure results before cosmetic enhancements. Define the exact scope and acceptance criteria after DEV9.
 
-### Opacidade inicial
-- Confirmar a origem do padrão de 70% relatado pelo proprietário e a semântica opacidade versus transparência no Studio e APL. Definir 50% como valor inicial de novos perfis, preservar valores já salvos e manter o controle ajustável.
-- Testar criação, salvamento, reinício, migração não destrutiva e consistência Studio/APL nos quatro idiomas.
+Friendly Alexa screen names should follow this precedence:
 
-### Fundo personalizado por tela
-- Preservar HYBRID e Sólido; estudar opção de imagem escolhida pelo usuário (preferencialmente upload local, sem serviço pago), prévia, ajuste de enquadramento e retorno ao padrão. Persistir escolha por perfil no SQLite, sem traduzir nomes definidos pelo usuário.
-- Validar formatos, limites de tamanho, segurança do upload e armazenamento isolado; disponibilizar somente recursos autorizados necessários ao APL via HTTPS, sem expor arquivos privados ou a administração. Confirmar suporte nos perfis APL e legibilidade em telas pequenas e TVs.
-- Testar persistência, isolamento entre telas, quatro idiomas, temas, regressões e custo zero. Não confundir personalização de fundo com identidade visual corporativa por cliente, que continua adiada.
+1. User-defined Studio name.
+2. Name assigned in the Alexa app, when reliably retrievable.
+3. Confirmed device model.
+4. Localized provisional name (e.g., Alexa Device 01).
 
-Nenhuma alteração no código, pacote DEV8, Skill de produção ou instalação 0.0.29 é autorizada por este registro de planejamento.
+Preserve internal identifiers, profiles, revisions, and custom names. Test collisions, renaming, persistence, non-destructive migration, and all four languages. Do not expand control permissions automatically or change production.
 
-### Complemento aprovado pelo proprietário — catálogo de fundos
-- DEV12 ou posterior: preservar as duas artes HYBRID originais da versão 0.0.29 (Clara e Escura), sem alterações, e oferecer até 10 paisagens do mundo e até 10 cores sólidas (incluindo a opção sólida existente), totalizando até 22 opções, com seleção e persistência independentes por tela.
-- A seleção final de imagens e cores será validada com o proprietário; usar somente recursos com licença comprovadamente adequada à redistribuição comercial, sem custos, com atribuição quando exigida. Otimizar imagens e testar contraste, legibilidade, enquadramento e desempenho em Studio e APL, incluindo telas pequenas e TVs, nos quatro idiomas.
-- Manter a opção de upload de imagem pessoal como estudo separado, sem ampliar o escopo automaticamente. A alteração de opacidade para 50% continua planejada para DEV11 ou posterior, somente para novos perfis, preservando configurações existentes.
+### 4.3 DEV11 or later — Initial opacity
 
-## DEV9 — Estudo comparativo de integração Amazon (prioridade definida pelo proprietário em 2026-12-14)
+Set the initial opacity of new screen profiles to **50%**, keeping the value adjustable and preserving existing saved values.
 
-Após concluir os gates operacionais da DEV8, priorizar na DEV9 o estudo comparativo de Alexa Media Player (HACS), Alexa Devices (integração nativa do Home Assistant) e Login with Amazon (LWA). Avaliar autenticação multifator, descoberta de Echo/Fire TV, correlação de identificadores com a Custom Skill APL, Account Linking, estabilidade e autorização de APIs, licenças, privacidade, revogação, dependências e custo zero. Preferir mecanismos oficiais e reutilização de integrações sem acesso direto do Studio a senhas ou segredos TOTP. APIs não oficiais devem ser avaliadas explicitamente quanto a riscos e termos aplicáveis. O estudo não implica implementação, instalação de dependências ou alterações na produção. Correções operacionais necessárias identificadas na DEV8 continuam prioritárias como gates de segurança. DEV11 ou posterior mantém opacidade inicial de 50%; DEV12 ou posterior mantém catálogo de até 22 fundos, incluindo as duas artes originais HYBRID.
+Investigate the origin of the owner's reported 70% default and distinguish opacity from transparency consistently in Studio and APL. Test creation, saving, restart, non-destructive migration, and consistency across all four display languages.
 
-Referências iniciais: https://github.com/alandtse/alexa_media_player ; https://www.home-assistant.io/integrations/alexa_devices/ ; https://developer.amazon.com/login-with-amazon .
+### 4.4 DEV12 or later — Background catalog
 
-## DEV10 — Implementações decorrentes do estudo DEV9
+Preserve both original v0.0.29 HYBRID artworks (light and dark) unchanged. Provide up to 10 world landscapes and up to 10 solid colors, including the existing solid option, for a total of up to 22 choices.
 
-Prioridade definida pelo proprietário em 2026-12-14: implementar os resultados tecnicamente viáveis e seguros do estudo DEV9 antes das melhorias estéticas. Definir escopo e critérios de aceitação após o estudo; preservar custo zero, isolamento da produção e autenticação segura. Opacidade inicial de 50% passa para DEV11 ou posterior; catálogo de até 22 fundos passa para DEV12 ou posterior. Não constitui implementação concluída.
+- Independent selection and persistence per screen.
+- Final images and colors subject to owner approval.
+- Use only assets with verified commercial redistribution rights, zero additional cost, and attribution where required.
+- Optimize assets and test contrast, readability, framing, performance, themes, persistence, screen isolation, and regressions on small screens and TVs in all four languages.
 
-### Identificação amigável dos dispositivos Alexa — aprovada pelo proprietário em 2026-12-14
+**Separate feasibility study:** personal image upload, preferably local and free of paid services. Evaluate preview, framing, reset, file formats, size limits, upload security, isolated storage, authorized HTTPS asset delivery, privacy and viewport support. Personal uploads are not automatically included in the 22-option catalog. Customer-specific corporate branding remains deferred.
 
-- DEV9: estudar recuperação de nomes e modelos Alexa e correlação confiável entre inventário de dispositivos e deviceId da Custom Skill; avaliar permissões, estabilidade, privacidade e custo zero. Não inferir modelo exato somente pela resolução da tela.
-- DEV10: implementar nomenclatura amigável conforme viabilidade demonstrada. Prioridade de apresentação: nome personalizado no Studio, nome atribuído no aplicativo Alexa quando recuperável, modelo confirmado, nome provisório localizado (ex.: Dispositivo Alexa 01). Preservar identificadores internos, perfis, revisões e nomes personalizados, com migração não destrutiva e testes de colisões, renomeação, persistência e quatro idiomas. Não alterar produção nem ampliar permissões automaticamente.
+### 4.5 Mandatory HA device recognition and graphical permissions
 
-## DEV8.1 — Revisão corretiva de segurança e CORS (autorizada em 2026-12-14)
+Owner-approved requirement, 2026-12-14. Implementation is scheduled for DEV11 or later; precise ordering remains to be defined without displacing approved opacity and background priorities.
 
-A DEV8 obteve autenticação Amazon real (HTTP 200), registro de tela e renderização no simulador Hub Landscape Medium após a regra CORS exclusiva DEV; 15 verificações externas e quatro de CORS aprovadas. A auditoria do código mostrou que a navegação substituía a lista `ha_control_allowed_entities` por entidades descobertas. Antes de qualquer aprovação operacional: preservar descoberta/visualização, exigir autorização explícita para light/switch, negar lista vazia/inválida e revalidar a autorização em comandos de sessões existentes. Incorporar CORS somente à rota pública de imagens, sem ampliar rotas ou permissões. Preservar o pacote DEV8 original, a base de 19 telas e opções do laboratório, slug, arquitetura e produção 0.0.29. Testar casos negativos e positivos, revogação, regressões e build Docker isolado. A revisão não altera o escopo da DEV9–DEV12. Não constitui liberação para produção.
+- Automatically discover existing and newly integrated entities and use their registered HA areas.
+- Classify devices by domain, `device_class`, `supported_features`, and other available technical metadata; do not infer capabilities from names alone.
+- Select appropriate cards, icons, units, and supported controls automatically.
+- Handle unknown or unavailable devices safely. Evaluate lights, switches, smart plugs, sensors, climate equipment, fans, covers, cameras, locks, media devices and robotic vacuums. Do not promise support until each category is validated.
+- Provide simple graphical permission management without mandatory YAML or technical entity IDs.
+- Preserve deny-by-default control policy, separate visibility from authorization, and verify revocation. Never automatically authorize sensitive devices.
 
-### DEV8.1 — pacote corretivo gerado, ainda não implantado
+These are requirements for the single complete edition, not separate paid tiers.
 
-Versão técnica do manifesto e aplicativo: `0.0.31` (ciclo DEV8.1). A cópia foi construída a partir do ZIP DEV8 verificado; 60 dos 66 arquivos originais preservados byte a byte, 6 modificados, 1 nota de validação adicionada. CORS incorporado somente à resposta válida da rota de imagens públicas. A política de controle passa a usar a lista persistida no início de cada requisição autenticada, intersectada com entidades elegíveis e redescobertas antes da execução; favoritos sem autorização continuam visíveis sem ação. Revogação salva antes da próxima requisição bloqueia ação previamente emitida. Pacote privado gerado `HYBRID_Studio_v0.0.31_DEV8.1.zip`, SHA-256 `284acb5594965180d932d2a4b29b77d396dfb322f221ced05ec7624dca056a63`, 4193672 bytes; ainda não arquivado no Drive. Compilação Python, ZIP e auditoria de implantação aprovados. 132/134 testes offline ordinários passaram; os dois fluxos dependentes do Flask falharam por ausência dessa dependência e passaram separadamente com a fronteira Studio simulada. Selftest Flask (incluindo novos testes CORS e recarga de permissões) e build Docker pendentes. Não instalar antes de backup verificável e plano de recuperação da VM; nenhuma instalação ou produção foi modificada.
+## 5. Quality backlog and release gates
 
+### 5.1 Observed issues and improvements
 
-### DEV8.1 — implantação e validação operacional em HA-Dev (2026-12-14)
+| Item | Required follow-up |
+|---|---|
+| Duplicate sensor names | Remove redundant labels while preserving user-defined names |
+| Singular/plural agreement | Correct localized entity counts |
+| Active navigation tab | Ensure highlighting follows the selected section |
+| Sensors in Devices section | Review intended classification and navigation |
+| Studio preview without registered profile | Ensure localization is applied |
+| HS sidebar icon | Investigate missing icon in DEV |
+| APL directive headroom | Monitor the remaining 1,203-byte margin as functionality grows |
+| Simulator performance | Investigate measured latency; do not attribute browser slowdowns to an unverified cause |
 
-Este registro sucede o estado histórico "ainda não implantado" acima. Versão 0.0.31 instalada no HA-Dev amd64, Core 2026.12.2, após backups verificados; produção 0.0.29 não alterada. Build e 185/185 testes em 10 módulos aprovados, incluindo Flask e política de controle. CORS nativo confirmado em cinco recursos gráficos HTTPS (HTTP 200, ACAO *) após limpeza exclusiva do hostname DEV; regra externa desativada e logo/fundo renderizados no simulador Amazon APL. Rotas administrativas não expostas. Base original de 19 telas preservada durante a atualização.
+### 5.2 Remaining release gates
 
-Device Lab: oito áreas LAB, 48 entidades funcionais (15 lights, 13 switches, 20 sensors) e 48 helpers, 96/96 disponíveis; áreas e associações externas preservadas. Descoberta, favoritos, navegação principal, estados e controle seletivo de light/switch validados. Lista de controle restaurada vazia. Revogação automatizada aprovada; nova sessão sem controles. Teste manual de comando de sessão antiga inconclusivo por expiração. Histórico: último desligamento 19:22:06, inicialização Gunicorn 19:22:33 (UTC-03); horário exato do salvamento da revogação não confirmado. Não afirmar aprovação manual nem falha de segurança sem evidência.
+- Verify actual hardware/viewport compatibility, including display rendering and supported interaction methods. Logical profile records are not hardware certifications.
+- Establish independent Home Assistant onboarding, secure secret handling, account linking, update/migration procedures, compatibility and public deployment readiness.
+- Verify Alexa publication, voice locales, international regional availability, licensing, privacy/legal requirements, hosting scalability and support obligations separately.
+- Preserve themes, backgrounds, opacity, favorites ordering, remote navigation, authorization and controls through localization and updates.
+- Maintain Dockerfile test coverage, concurrent-locale isolation and non-destructive profile migration evidence.
+- Expand accessibility, international volunteer testing and documentation languages as appropriate.
+- Do not repeat approved tests without a change or technical reason. Group related operations and automated verification.
 
-Matriz lógica executada em container descartável sem rede ou volume operacional: 18 registros simulados x quatro idiomas (pt-BR, en-US, es-ES, fr-FR), 72/72 combinações, 288/288 diretivas APL, zero falhas, 0,64 s. SQLite íntegro, 18 perfis e 72 revisões históricas antes do teste adicional de isolamento, isolamento aprovado. Maior diretiva 18.797 bytes de limite interno 20.000 (margem 1.203 bytes). A matriz usa configurações lógicas de grade/tema, não emula resolução, runtime ou hardware dos modelos; não certifica compatibilidade física, reconhecimento automático de modelos ou renderização de todos os viewports. Arquivo de evidência: Texto colado(20261214-223724).txt, seção final da matriz.
+### 5.3 Scope and infrastructure safeguards
 
-Arquivamento privado do ZIP original 0.0.31 DEV8.1 concluído em 2026-12-14 na pasta HYBRID Studio do proprietário; tamanho 4193672 bytes e SHA-256 `284acb5594965180d932d2a4b29b77d396dfb322f221ced05ec7624dca056a63` confirmados pelos metadados do Drive, arquivo não compartilhado. Ciclo DEV8.1 encerrado no escopo de desenvolvimento lógico e validação operacional documentada; revogação manual de sessão antiga inconclusiva. Validação de hardware/viewport e release público continuam separados; DEV9 pode iniciar como estudo, sem alteração da produção. Não repetir testes aprovados sem mudança ou motivo técnico. Custo adicional informado: zero. Debian hospedeiro temporário, futura migração Windows 11 em projeto separado; preservar backups fora do disco a formatar, não escrever no Primary sem autorização.
+Keep the validated production installation and Skill isolated from DEV. Never restore a real household backup into the independent test VM, publish secrets, or redirect the production Skill. Use verified backups and recovery plans before deployment. No roadmap entry alone authorizes changes to production.
 
-### Requisitos obrigatórios de reconhecimento automático (diretriz do proprietário, 2026-12-14)
+The Debian development host is temporary; Windows 11 migration is a separate project. Avoid host-specific development dependencies, preserve backups outside the disk to be formatted, and do not write to the Primary disk without explicit authorization.
 
-- Usuário não precisa editar YAML, cadastrar cada tipo de dispositivo ou conhecer IDs técnicos. Descobrir entidades novas e existentes, aproveitar áreas cadastradas, classificar por domínio, device_class, supported_features e demais metadados disponíveis; não inferir capacidades pelo nome.
-- Selecionar automaticamente cartões, ícones, unidades e controles compatíveis; tratar tipos desconhecidos/indisponíveis com segurança. Avaliar luzes, interruptores/tomadas, sensores, clima, ventiladores, coberturas, câmeras, fechaduras, mídia e aspiradores, sem prometer suporte antes de validar cada tipo.
-- Separar descoberta/visualização de autorização de acionamento; preservar bloqueio por padrão e oferecer administração gráfica simples, sem YAML obrigatório, com revogação verificável. Não autorizar dispositivos sensíveis automaticamente.
-- DEV9 mantém estudo de identificação Alexa; DEV10 mantém implementação dos resultados viáveis. Ampliação da classificação HA e permissões gráficas em DEV11 ou posterior, sequência específica a definir sem deslocar prioridades aprovadas de opacidade e fundos. Edição única, custo zero.
-- Backlog observado: nomes duplicados em cartões de sensores, concordância singular/plural, destaque da aba ativa, classificação de sensores em Dispositivos, localização da prévia sem perfil registrado e ícone lateral HS. Avaliar desempenho do simulador e margem de tamanho APL sem atribuir lentidão a causa não comprovada.
+Deferred: customer visual identity, centralized multi-installation management and specialized technical support. No paid service or public pricing commitment is adopted.
 
+## 6. Historical development record
+
+Historical statuses below describe the evidence available at each milestone, not the current deployment state. The DEV8.1 results in Section 3 supersede earlier Docker/Flask validation blockers for that candidate.
+
+### 6.1 v0.0.24–v0.0.29 — Private pilot
+
+- **v0.0.24:** Studio responsiveness, visual identity, light/dark artwork and Fire TV dashboard validated.
+- **v0.0.25:** Custom monochrome HS sidebar icon validated. The pt-BR invocation `painel casa` was compiled and device-tested by the owner.
+- **v0.0.26:** Initial context-scoped localization, en-US fallback and pt-BR catalog installed and owner-validated; four regression expectations corrected during build.
+- **v0.0.27:** Studio-only per-screen en-US/pt-BR display localization, translated preview and persisted language validated on Studio and Fire TV 4K after fixes. Owner confirmed English output and Studio save revision 40. Cross-device isolation still required separate evidence at that stage. Preserve v0.0.26 source, backup and SQLite rows. Other locales and comprehensive regional formatting were pending. See [pilot validation](docs/releases/v0.0.27.md). No standalone public installer or consolidated exact final-source snapshot was published there.
+- **v0.0.28:** Four visual languages validated on Studio, Fire TV 4K and Echo Show 8. Spanish/French category labels such as Lighting and Switch remained in English at that stage; this was a translation-coverage defect, not a failure of screen-language selection. Alexa voice locales outside pt-BR were not activated or certified at that stage. See [validation report](docs/releases/v0.0.28.md).
+- **v0.0.29:** Remaining es-ES/fr-FR categories corrected and owner-validated on Studio, Fire TV 4K and Echo Show 8. Remains the production baseline.
+
+### 6.2 v0.0.30 — Initial development candidate (not deployed at that stage)
+
+Reconstructed privately from archived v0.0.26 source and the v0.0.27–v0.0.29 patch chain, with SHA-256 verification. Eight offline configuration-readiness tests passed. Hardcoded pilot APL asset URLs remained a portability blocker. Flask and Docker availability prevented complete integration/security testing. This was not a production release.
+
+### 6.3 v0.0.30 DEV2 — APL asset origin isolation
+
+Implemented configurable HTTPS APL asset origin and template substitution. Retained the historic hostname only as a compatibility fallback for existing pilot installations. 101 focused offline tests, Python compilation and ZIP integrity passed.
+
+At that stage, Docker/security/navigation tests, Supervisor option merging on upgrade, physical Alexa validation, account linking and independent multi-home deployment were pending. Do not install this historical candidate over production.
+
+### 6.4 v0.0.30 DEV3 — Supervisor option compatibility
+
+Made the APL asset origin genuinely optional (`str?`, absent from default options). Missing/empty values preserve legacy pilot compatibility; invalid nonempty HTTPS origins remain rejected. Read-only readiness diagnostics flag missing origins for independent installations.
+
+103 focused tests, including migration and URL validation, plus compilation and ZIP checks passed. Flask-dependent suites remained pending at that stage. No production files, options, database or Skill changed.
+
+### 6.5 v0.0.30 DEV4 — Portability audit
+
+Added read-only `services.deployment_audit` to verify the optional manifest setting, slug, JSON syntax, placeholder references and local image assets without contacting HA. Three regression tests covered successful and intentionally invalid packaging; nine APL documents and three resources audited.
+
+126/128 discovered tests passed; one error and one failure were associated with missing Flask. Dependency download was unavailable. Compilation and ZIP checks passed. Docker and actual HA/Alexa runtime validation remained pending; the Dockerfile retained the required tests.
+
+### 6.6 v0.0.30 DEV5 — Strict APL asset serving
+
+Used the same image allowlist across HTTP serving, URL generation and deployment audit. Invalid selectors now return 404 rather than a misleading default-logo response.
+
+129/131 offline tests passed; two Flask-dependent navigation tests and the complete selftest/Docker build remained outstanding at that stage. Python compilation, focused suites, ZIP integrity and audit of nine documents/three assets passed. The next gate was an isolated HAOS VM with an unrelated test configuration, Docker/dependency tests, negative HTTP checks and separate physical APL testing where possible.
+
+### 6.7 v0.0.30 DEV6 — Dual architecture support
+
+Confirmed isolated HA-Dev running HAOS 18.4, Core 2026.12.2 and Supervisor 2026.12.2 on amd64. The SSH app did not expose the local source directory; use the Supervisor-supported `local_apps` Samba share for deployment.
+
+Added amd64 without removing aarch64, retaining the Python 3.13 slim base. Added a dual-architecture packaging assertion and test. Compilation, five focused audit tests, audit of nine APL documents/three resources and ZIP integrity passed. Docker, Flask and runtime checks were pending at that historical stage.
+
+### 6.8 v0.0.30 DEV8 — Independent Alexa communication
+
+Authenticated Amazon request returned HTTP 200; screen registration and Hub Landscape Medium APL simulator rendering succeeded after the exclusive DEV CORS rule was applied. Fifteen external checks and four CORS checks passed. The subsequent code audit identified control allowlist replacement and external CORS dependency, leading to DEV8.1. See Section 3 for the corrective release and its validation.
+
+### 6.9 Historical private package archive
+
+All packages below were archived privately in the owner's HYBRID Studio Google Drive folder and checked against Drive SHA-256 metadata. They are historical development candidates, not production installers.
+
+| Package | SHA-256 |
+|---|---|
+| `HYBRID_Studio_v0.0.30_DEV2.zip` | `33c0ed33cb1fafc5225b610b2bfca6d6e717d38afe9f00f3173317c25549a004` |
+| `HYBRID_Studio_v0.0.30_DEV3.zip` | `c3ad4b3a59cd16549f91360eca08a151d6cc0c213e849fbad57f56567e62f220` |
+| `HYBRID_Studio_v0.0.30_DEV4.zip` | `835b5917f80501c9001f5abbf1b9b62088d99a573360436ebeaa6df37bc2ddba` |
+| `HYBRID_Studio_v0.0.30_DEV5.zip` | `94374a6bf106d7d87b8d70a8ded10c3db1bff295cbaac7c08d5212431880052a` |
+| `HYBRID_Studio_v0.0.30_DEV6.zip` | `aadca2df1279d38c44c21195a941fb20a858a20f0ace19366c8eb9200d5792e7` |
+
+The current DEV8.1 archive is recorded in Section 3.3. Previous roadmap revisions remain available in Git history.
