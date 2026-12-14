@@ -99,8 +99,9 @@ As duas melhorias abaixo ficam para ciclos DEV futuros, após os gates de comuni
 
 | Ciclo proposto | Melhoria | Estado |
 |---|---|---|
-| DEV10 ou posterior | Opacidade inicial de 50% para novos perfis de tela | Planejado |
-| DEV11 ou posterior | Fundo personalizado escolhido pelo usuário, além de HYBRID e Sólido | Planejado |
+| DEV10 | Implementações decorrentes do estudo DEV9, condicionadas à viabilidade técnica e segurança | Planejado |
+| DEV11 ou posterior | Opacidade inicial de 50% para novos perfis de tela | Planejado |
+| DEV12 ou posterior | Fundo personalizado escolhido pelo usuário, além de HYBRID e Sólido | Planejado |
 
 ### Opacidade inicial
 - Confirmar a origem do padrão de 70% relatado pelo proprietário e a semântica opacidade versus transparência no Studio e APL. Definir 50% como valor inicial de novos perfis, preservar valores já salvos e manter o controle ajustável.
@@ -114,12 +115,16 @@ As duas melhorias abaixo ficam para ciclos DEV futuros, após os gates de comuni
 Nenhuma alteração no código, pacote DEV8, Skill de produção ou instalação 0.0.29 é autorizada por este registro de planejamento.
 
 ### Complemento aprovado pelo proprietário — catálogo de fundos
-- DEV11 ou posterior: preservar as duas artes HYBRID originais da versão 0.0.29 (Clara e Escura), sem alterações, e oferecer até 10 paisagens do mundo e até 10 cores sólidas (incluindo a opção sólida existente), totalizando até 22 opções, com seleção e persistência independentes por tela.
+- DEV12 ou posterior: preservar as duas artes HYBRID originais da versão 0.0.29 (Clara e Escura), sem alterações, e oferecer até 10 paisagens do mundo e até 10 cores sólidas (incluindo a opção sólida existente), totalizando até 22 opções, com seleção e persistência independentes por tela.
 - A seleção final de imagens e cores será validada com o proprietário; usar somente recursos com licença comprovadamente adequada à redistribuição comercial, sem custos, com atribuição quando exigida. Otimizar imagens e testar contraste, legibilidade, enquadramento e desempenho em Studio e APL, incluindo telas pequenas e TVs, nos quatro idiomas.
-- Manter a opção de upload de imagem pessoal como estudo separado, sem ampliar o escopo automaticamente. A alteração de opacidade para 50% continua planejada para DEV10 ou posterior, somente para novos perfis, preservando configurações existentes.
+- Manter a opção de upload de imagem pessoal como estudo separado, sem ampliar o escopo automaticamente. A alteração de opacidade para 50% continua planejada para DEV11 ou posterior, somente para novos perfis, preservando configurações existentes.
 
 ## DEV9 — Estudo comparativo de integração Amazon (prioridade definida pelo proprietário em 2026-12-14)
 
-Após concluir os gates operacionais da DEV8, priorizar na DEV9 o estudo comparativo de Alexa Media Player (HACS), Alexa Devices (integração nativa do Home Assistant) e Login with Amazon (LWA). Avaliar autenticação multifator, descoberta de Echo/Fire TV, correlação de identificadores com a Custom Skill APL, Account Linking, estabilidade e autorização de APIs, licenças, privacidade, revogação, dependências e custo zero. Preferir mecanismos oficiais e reutilização de integrações sem acesso direto do Studio a senhas ou segredos TOTP. APIs não oficiais devem ser avaliadas explicitamente quanto a riscos e termos aplicáveis. O estudo não implica implementação, instalação de dependências ou alterações na produção. Correções operacionais necessárias identificadas na DEV8 continuam prioritárias como gates de segurança. DEV10 ou posterior mantém opacidade inicial de 50%; DEV11 ou posterior mantém catálogo de até 22 fundos, incluindo as duas artes originais HYBRID.
+Após concluir os gates operacionais da DEV8, priorizar na DEV9 o estudo comparativo de Alexa Media Player (HACS), Alexa Devices (integração nativa do Home Assistant) e Login with Amazon (LWA). Avaliar autenticação multifator, descoberta de Echo/Fire TV, correlação de identificadores com a Custom Skill APL, Account Linking, estabilidade e autorização de APIs, licenças, privacidade, revogação, dependências e custo zero. Preferir mecanismos oficiais e reutilização de integrações sem acesso direto do Studio a senhas ou segredos TOTP. APIs não oficiais devem ser avaliadas explicitamente quanto a riscos e termos aplicáveis. O estudo não implica implementação, instalação de dependências ou alterações na produção. Correções operacionais necessárias identificadas na DEV8 continuam prioritárias como gates de segurança. DEV11 ou posterior mantém opacidade inicial de 50%; DEV12 ou posterior mantém catálogo de até 22 fundos, incluindo as duas artes originais HYBRID.
 
 Referências iniciais: https://github.com/alandtse/alexa_media_player ; https://www.home-assistant.io/integrations/alexa_devices/ ; https://developer.amazon.com/login-with-amazon .
+
+## DEV10 — Implementações decorrentes do estudo DEV9
+
+Prioridade definida pelo proprietário em 2026-12-14: implementar os resultados tecnicamente viáveis e seguros do estudo DEV9 antes das melhorias estéticas. Definir escopo e critérios de aceitação após o estudo; preservar custo zero, isolamento da produção e autenticação segura. Opacidade inicial de 50% passa para DEV11 ou posterior; catálogo de até 22 fundos passa para DEV12 ou posterior. Não constitui implementação concluída.
