@@ -114,6 +114,6 @@ As duas melhorias abaixo ficam para ciclos DEV futuros, após os gates de comuni
 Nenhuma alteração no código, pacote DEV8, Skill de produção ou instalação 0.0.29 é autorizada por este registro de planejamento.
 
 ### Complemento aprovado pelo proprietário — catálogo de fundos
-- DEV11 ou posterior: manter o fundo HYBRID original e oferecer até 10 paisagens do mundo e até 10 cores sólidas (incluindo a opção sólida existente), com seleção e persistência independentes por tela.
+- DEV11 ou posterior: preservar as duas artes HYBRID originais da versão 0.0.29 (Clara e Escura), sem alterações, e oferecer até 10 paisagens do mundo e até 10 cores sólidas (incluindo a opção sólida existente), totalizando até 22 opções, com seleção e persistência independentes por tela.
 - A seleção final de imagens e cores será validada com o proprietário; usar somente recursos com licença comprovadamente adequada à redistribuição comercial, sem custos, com atribuição quando exigida. Otimizar imagens e testar contraste, legibilidade, enquadramento e desempenho em Studio e APL, incluindo telas pequenas e TVs, nos quatro idiomas.
 - Manter a opção de upload de imagem pessoal como estudo separado, sem ampliar o escopo automaticamente. A alteração de opacidade para 50% continua planejada para DEV10 ou posterior, somente para novos perfis, preservando configurações existentes.
