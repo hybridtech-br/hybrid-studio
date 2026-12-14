@@ -3,7 +3,7 @@
 **Last updated:** 2026-12-14  
 **Production baseline:** v0.0.29 — validated private pilot  
 **Development baseline:** v0.0.31 (DEV8.1) — validated in HA-Dev and privately archived  
-**Next milestone:** DEV10 — implementation of viable DEV9 findings
+**Current milestone:** DEV9 — authentication and account linking feasibility; DEV10 blocked
 
 HYBRID Studio is a single complete edition. Milestones describe approved plans and documented evidence, not promises of implementation, hardware certification, or public availability.
 
@@ -32,8 +32,8 @@ HYBRID Studio is a single complete edition. Milestones describe approved plans a
 | v0.0.30 / DEV1–DEV6 | Source reconstruction, portability, readiness and architecture support | Historical development stages |
 | v0.0.30 / DEV8 | Independent Alexa communication and APL simulator validation | Superseded by DEV8.1 |
 | v0.0.31 / DEV8.1 | Control authorization, native CORS, Device Lab and logical compatibility matrix | Development cycle closed; private archive verified |
-| DEV9 | Comparative Amazon integration and device identification study | Closed — research completed with documented limitations |
-| DEV10 | Implement technically viable and secure DEV9 results | Next — implementation pending |
+| DEV9 | Comparative Amazon integration and device identification study | In progress — inventory research completed; authentication and account linking unresolved |
+| DEV10 | Implement technically viable and secure DEV9 results | Blocked until DEV9 authentication and account linking are resolved |
 | DEV11 or later | Initial opacity of 50% for new profiles | Planned |
 | DEV12 or later | Background catalog of up to 22 options | Planned |
 | DEV11 or later, scheduling TBD | Extended HA device classification and graphical permissions | Mandatory product requirements; implementation pending |
@@ -112,17 +112,17 @@ Evaluate multifactor authentication, Echo/Fire TV discovery, device names and mo
 
 Prefer official mechanisms and reuse existing integrations without giving Studio direct access to passwords or TOTP secrets. Explicitly assess the risks and applicable terms of unofficial APIs. Never infer an exact model solely from display resolution.
 
-**Deliverable completed:** [DEV9 Feasibility Study](DEV9-FEASIBILITY-STUDY.md), 2026-12-14.
+**Partial deliverable:** [DEV9 Feasibility Study](DEV9-FEASIBILITY-STUDY.md), 2026-12-14.
 
 - Existing household integrations were inspected through read-only templates. AMP exposed 18 registry records; native Alexa Devices exposed 11. All ten native records with serials matched exactly one AMP record each.
 - Native Alexa Devices provided richer model/generation metadata in several cases and is the preferred optional inventory provider; AMP is an optional fallback. LWA remains a separate authentication/onboarding research topic.
 - Physical Fire TV Stick 4K DEV opening was confirmed by the owner. Live event correlation and direct Skill deviceId-to-serial association were not established. No automatic exact-model or screen association is claimed.
 - Preserve independent Skill screen identity and use APL runtime metadata for presentation. Do not use timing, resolution or model ID alone to bind a screen to inventory.
-- No new build, dependency installation or production change was reported. Additional development cost: zero. DEV9 is closed within the documented research scope; implementation and release gates remain open.
+- No new build, dependency installation or production change was reported. Additional development cost: zero. DEV9 remains open. Owner decision: authentication, login and account linking must be resolved and validated before DEV10; no separate DEV9.1 cycle.
 
 ### 4.2 DEV10 — Implement viable DEV9 findings
 
-Implement technically viable, secure results before cosmetic enhancements, following the 15 proposed acceptance criteria in the [DEV9 Feasibility Study](DEV9-FEASIBILITY-STUDY.md). First verify supported, appropriately authorized programmatic access to registry metadata from Studio. Optional inventory providers must not be required for normal panel operation. Keep inventory identity separate from Skill screen identity; leave unresolved associations unbound. Do not collect Amazon credentials or store voice history.
+Only after DEV9 authentication and account linking are resolved and validated, implement technically viable, secure results before cosmetic enhancements, following the 15 proposed acceptance criteria in the [DEV9 Feasibility Study](DEV9-FEASIBILITY-STUDY.md). First verify supported, appropriately authorized programmatic access to registry metadata from Studio. Optional inventory providers must not be required for normal panel operation. Keep inventory identity separate from Skill screen identity; leave unresolved associations unbound. Do not collect Amazon credentials or store voice history.
 
 Friendly Alexa screen names should follow this precedence:
 
