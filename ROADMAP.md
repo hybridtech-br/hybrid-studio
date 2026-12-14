@@ -128,3 +128,8 @@ Referências iniciais: https://github.com/alandtse/alexa_media_player ; https://
 ## DEV10 — Implementações decorrentes do estudo DEV9
 
 Prioridade definida pelo proprietário em 2026-12-14: implementar os resultados tecnicamente viáveis e seguros do estudo DEV9 antes das melhorias estéticas. Definir escopo e critérios de aceitação após o estudo; preservar custo zero, isolamento da produção e autenticação segura. Opacidade inicial de 50% passa para DEV11 ou posterior; catálogo de até 22 fundos passa para DEV12 ou posterior. Não constitui implementação concluída.
+
+### Identificação amigável dos dispositivos Alexa — aprovada pelo proprietário em 2026-12-14
+
+- DEV9: estudar recuperação de nomes e modelos Alexa e correlação confiável entre inventário de dispositivos e deviceId da Custom Skill; avaliar permissões, estabilidade, privacidade e custo zero. Não inferir modelo exato somente pela resolução da tela.
+- DEV10: implementar nomenclatura amigável conforme viabilidade demonstrada. Prioridade de apresentação: nome personalizado no Studio, nome atribuído no aplicativo Alexa quando recuperável, modelo confirmado, nome provisório localizado (ex.: Dispositivo Alexa 01). Preservar identificadores internos, perfis, revisões e nomes personalizados, com migração não destrutiva e testes de colisões, renomeação, persistência e quatro idiomas. Não alterar produção nem ampliar permissões automaticamente.
