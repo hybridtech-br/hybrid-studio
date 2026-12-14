@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-14
 **Baseline:** v0.0.31 DEV8.1
-**Status:** Research completed with documented limitations; implementation pending DEV10.
+**Status:** Partial study — inventory research completed; authentication and account linking unresolved. DEV10 blocked.
 
 ## 1. Scope and safeguards
 
@@ -93,4 +93,8 @@ Empirical evidence: owner-provided DEV9 template outputs (inventory, device iden
 
 ## 8. Conclusion
 
-DEV9 research is complete within the documented scope. Automatic inventory discovery is demonstrated; automatic exact physical screen-to-inventory association is not. Recommend DEV10 implementation of secure optional inventory discovery, independent screen identity, safe fallback naming and runtime-based presentation, subject to its own implementation and test gates. No public release or production upgrade is authorized by this study. Reported additional development cost: zero.
+The inventory portion of DEV9 is complete within the documented scope. DEV9 itself remains open. Automatic inventory discovery is demonstrated; automatic exact physical screen-to-inventory association is not. Once the authentication gate below is resolved, recommend DEV10 implementation of secure optional inventory discovery, independent screen identity, safe fallback naming and runtime-based presentation, subject to its own implementation and test gates. No public release or production upgrade is authorized by this study. Reported additional development cost: zero.
+
+## 9. Mandatory DEV9 authentication gate
+
+Owner correction: login and account linking are part of DEV9, not a separate DEV9.1 or a later release-only task. DEV10 must not begin until this is resolved. Study and validate Amazon Account Linking, the role and limitations of LWA, secure installation enrollment, OAuth authorization and token lifecycle, routing to the correct installation, isolation, revocation, failure handling, and zero additional cost. A proposed Cloudflare architecture is not yet a validated solution. Establish documented end-to-end feasibility and explicit acceptance evidence before closing DEV9. Preserve all completed inventory findings and avoid repeated tests without technical justification.
